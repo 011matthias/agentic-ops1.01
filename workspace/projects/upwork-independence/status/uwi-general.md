@@ -84,6 +84,13 @@ the weekly hours ledger. It is a roll-up, not a copy.
     Frankfurt USD 7.73/mo plus a volume, against n8n Cloud Starter EUR20/mo
     billed annually. Demos run on sample data only; client builds never run
     on it.
+12. **Channel: walk-in only, chosen by close probability, not distance**
+    (2026-11-30). After the sourced UWG §7 risk picture (one advertising email
+    is unlawful, BGH I ZR 218/07; per recipient about EUR170-570 in demand
+    fees plus a EUR500-6,000 penalty promise; base rate unknown), the owner
+    chose walk-ins with the demo on the phone over email and post. Prospects
+    are ranked by how likely they are to buy, so the area may reach beyond
+    Karlsruhe. Cold email stays retired.
 
 ## Cross-model reconciliation (do not re-litigate)
 
