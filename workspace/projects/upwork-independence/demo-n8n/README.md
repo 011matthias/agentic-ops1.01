@@ -22,6 +22,27 @@ n8n, never here.
 From this folder in a clean checkout: `flyctl deploy --ha=false`. One
 machine only, because the volume (SQLite) attaches to one machine.
 
+## Building a demo
+
+`uv run build_demo.py <spec.json>` creates or updates the workflow
+`DEMO - <business>` and activates it: the business's form at `/form/<slug>`,
+then a result screen with the confirmation the customer would get, a preview
+of what the office receives, and a "PDF öffnen" button. The button calls
+`/webhook/<slug>/pdf?d=...`, which rebuilds the office PDF from the link
+itself, so nothing is stored. The PDF is written in plain JavaScript
+(`pdfgen.js`, Helvetica, umlauts and the euro sign work), so the same
+workflow runs in any client's n8n without add-ons.
+
+Specs name real businesses and live in the primary clone's gitignored
+`.scratch/uwi-prospects/automation/`; `example-spec.json` is a fictional
+template (`DEMO - Beispielbetrieb Kältetechnik`, `/form/beispiel`). Every fact
+in a real spec comes from the business's own site, with the URL under
+`sources`.
+
+`uv run check_demo.py <form-url> <out-prefix> "Label=value" ...` drives a demo
+cold at phone width (fresh browser, no cookies), submits it, opens the PDF
+link and saves screenshots plus the PDF.
+
 ## Smoke test
 
 Workflow `UTIL - Smoke Form` (kept active as a fixture) serves

@@ -1,0 +1,22 @@
+{
+  "slug": "beispiel",
+  "business": "Beispielbetrieb Kältetechnik",
+  "color": "#1f4a7d",
+  "formTitle": "Störung melden",
+  "formDescription": "Demo, bitte keine echten Daten. Fiktiver Beispielbetrieb.",
+  "docTitle": "Störungsmeldung",
+  "fileName": "Stoerungsmeldung_{Name}_{date}",
+  "letterhead": ["Musterstraße 1, 12345 Musterstadt", "Tel 01234 56789"],
+  "confirmation": "Guten Tag {Name},\ndanke für Ihre Meldung. Wir melden uns heute noch telefonisch unter {Telefon}, um einen Termin abzustimmen.\nIhr Beispielbetrieb",
+  "fields": [
+    {"label": "Name", "type": "text", "required": true},
+    {"label": "Telefon", "type": "text", "required": true},
+    {"label": "E-Mail", "type": "email"},
+    {"label": "Adresse der Anlage", "type": "text", "required": true},
+    {"label": "Art der Anlage", "type": "radio", "options": ["Klimaanlage", "Kühlzelle", "Wärmepumpe", "Sonstiges"]},
+    {"label": "Was ist passiert?", "type": "textarea", "required": true},
+    {"label": "Dringlichkeit", "type": "radio", "options": ["Anlage steht", "Läuft eingeschränkt", "Wartung planen"]},
+    {"label": "Wunschtermin", "type": "date"}
+  ],
+  "sources": {"all": "fictional example, no real business"}
+}
