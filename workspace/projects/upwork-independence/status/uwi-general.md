@@ -4,7 +4,7 @@ workstream: uwi-general
 group: uwi
 spec:
 state: active
-updated: 2026-11-19
+updated: 2026-11-30
 ---
 
 # Upwork Independence (group general reference)
@@ -65,6 +65,25 @@ the weekly hours ledger. It is a roll-up, not a copy.
    partner program. Platform-partner reach runs through n8n. The HERO x n8n
    channel (publish the missing n8n node for HERO, WW as proof,
    HERO's partner doors) opens as u9.
+9. **Local website builds retired for good** (2026-11-30). No website demos,
+   no website builds; the local route sells automation only. Decision 7's
+   website terms and the five Karlsruhe demo sites are history. The three
+   website letters from the 2026-10-05 field session were delivered and got
+   no reply; no follow-up. The scanner's website lens has no offer behind it.
+10. **Local automation offer, price and terms** (2026-11-30, closes u9 D3).
+    One workflow (e.g. a business's own PDF form as an online form that
+    files itself) at EUR1,225 setup + EUR200/mo care, same terms as decision
+    7 (care 12 months then monthly; Kleinunternehmer end prices). Runs in the
+    client's own n8n; that hosting cost is extra and checked before the first
+    quote. Any build is invoiced 50% on order, 50% at go-live; care is billed
+    monthly from go-live. Law firms, tax advisers and vets (§ 203 StGB) need a
+    signed confidentiality undertaking and a data-processing agreement before
+    any paid build.
+11. **Demo host: UnpauseAI-owned n8n on Fly** (2026-11-30, "if fly is among
+    the cheaper options"). Checked 2026-11-30: Fly shared-cpu-1x 1GB in
+    Frankfurt USD 7.73/mo plus a volume, against n8n Cloud Starter EUR20/mo
+    billed annually. Demos run on sample data only; client builds never run
+    on it.
 
 ## Cross-model reconciliation (do not re-litigate)
 
@@ -98,3 +117,14 @@ deleted 2026-09-05 on owner order; git history holds the last version.
 | Week (Mon) | u1 | u2 | u3 | u4 | u5 | u6 | u7 | Total | Note |
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-07-20 | ~1 | ~2.5 | — | ~1 | — | — | — | ~4.5 | scaffold 07-22 + week-1 batch 07-22 (u1 checklist, u2 backlog + 3 posts, u4 ledger); agent-session ESTIMATES, owner corrects |
+
+## Sends ledger (counts only)
+
+The strategy's KPI table. Names never go here (the repo is public): the
+per-business rows (date, channel, demo link, follow-up date, outcome) live in
+the gitignored `.scratch/uwi-prospects/ledger.csv` of the primary clone. A send
+is one personalised pitch delivered to one named business.
+
+| Week (Mon) | Offer | Sends | Follow-ups | Conversations | Meetings | Quotes | Wins | Note |
+|---|---|---|---|---|---|---|---|---|
+| 2026-10-05 | website | 3 | 0 | 0 | 0 | 0 | 0 | Field-session letters, delivered; no reply as of 2026-11-30 (owner) |
