@@ -1,5 +1,11 @@
 # Local Web — preemptive demo sites for local businesses
 
+> **Retired 2026-11-30 (owner): UnpauseAI no longer builds websites.** The
+> local route now sells automation (`workspace/projects/upwork-independence/status/uwi-general.md`
+> decisions 9-11). This folder is kept for its tooling and the conversation
+> guide; the per-prospect notes moved out of the public repo to the gitignored
+> `.scratch/uwi-prospects/` of the primary clone.
+
 Revenue line: build a high-fidelity demo site for a local business *before*
 contacting them, then walk in and introduce myself with the demo already
 made. The artifact in hand is the pitch.
@@ -19,13 +25,10 @@ made. The artifact in hand is the pitch.
 
 Validation batch 1 (manual builds, Karlsruhe):
 
-| Prospect | Type | Slug | Demo | Pitched | Outcome |
-|----------|------|------|------|---------|---------|
-| Dr. med. Sema Uslu | Hausarztpraxis | `praxis-uslu` | built | no | — |
-| Pronto-Pronto | Pizza Heimservice | `pronto-pronto` | built | no | — |
-| Michael Meinzer Malerfachbetrieb | Handwerk / Maler | `meinzer-maler` | built | no | — |
-| Helmle & Helmle | Physiotherapie / Massage | `helmle-physio` | built | no | — |
-| Beauty Lounge Karlsruhe | Kosmetik / Nageldesign | `beauty-lounge` | built | no | — |
+Five Astro demos were built 2026-06 and never pitched; their host
+(`local-web-ka`) was removed in the 2026-09-10 Fly cleanup. Three Lovable-demo
+letters from the 2026-10-05 field session were delivered and got no reply.
+Per-business detail lives in the private archive, not here.
 
 ## Data accuracy (B4)
 

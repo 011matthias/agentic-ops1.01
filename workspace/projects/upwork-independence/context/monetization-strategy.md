@@ -1,5 +1,12 @@
 # Committed monetization + decoupling strategy (uwi)
 
+> **Amended 2026-11-30 (owner): local website builds are retired for good.**
+> Every mention below of the EUR1,225 website build, the five demo sites, or
+> website care describes the plan as committed on 2026-09-05, not the live
+> offer. The local route now sells one-workflow automation at EUR1,225 setup
+> + EUR200/mo care; see "Amendments to the settled layer" and
+> `../status/uwi-general.md` decisions 9-11.
+
 Committed 2026-09-05 after a judged 4-candidate generation round (unanimous
 3-judge panel) and a 12-class refute-first verification pass; owner ruled the
 four forks the same day (recorded in `../status/uwi-general.md` §Decisions).
@@ -387,6 +394,18 @@ else is amended: cold retired, tier prices locked, UWG fence, no
 client-account acquisition, no agency hourly. The 650-tier one-off-audit
 variant, if the owner picks it at the u5 sign-off, would be a menu amendment
 and is flagged as such there.
+
+**Amendment 2026-11-30 (owner order, not argued by a run): local offer =
+automation, website builds retired for good.** The demo-first local motion
+keeps its channel fence and send discipline but changes what it sells: one
+workflow built on what a business's own site shows (a printable PDF form as an
+online form that files itself, a phone-only intake as a ticket), priced
+EUR1,225 setup + EUR200/mo care with the build invoiced 50% on order, 50% at
+go-live. The demo is the workflow itself, running on an UnpauseAI-owned n8n on
+Fly with sample data, never a built website. Targets come from
+`tools/local_site_scan.py --lens automation`. Assumption g.3 now reads for
+automation demos; its working ratio stays ASSUMED. The floor arithmetic in
+(e) is unchanged in shape: care attaches at EUR200/mo still close the gap.
 
 ## Verification note
 
