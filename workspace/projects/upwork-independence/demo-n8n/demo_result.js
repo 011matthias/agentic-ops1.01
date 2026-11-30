@@ -14,7 +14,7 @@ const rows = Object.entries(fields)
   .filter(([, v]) => v !== '')
   .map(([k, v]) => `<tr><td style="padding:5px 8px 5px 0;color:#555;font-weight:600;vertical-align:top;width:38%">${esc(k)}</td><td style="padding:5px 0">${esc(v).replace(/\n/g, '<br>')}</td></tr>`)
   .join('');
-const html = `<div style="font-family:system-ui,-apple-system,sans-serif;max-width:520px;margin:0 auto;text-align:left;color:#222;font-size:14px;line-height:1.45">
+const html = `<div style="font-family:system-ui,-apple-system,sans-serif;max-width:520px;margin:0 auto;padding:0 16px;box-sizing:border-box;text-align:left;color:#222;font-size:14px;line-height:1.45">
 <div style="${card}"><p style="${small}">Bestätigung an den Kunden (per E-Mail)</p><p style="margin:0">${esc(fill(CFG.confirmation)).replace(/\n/g, '<br>')}</p></div>
 <p style="${small}">So kommt es bei ${esc(CFG.business)} an</p>
 <div style="${card};border-top:4px solid ${CFG.color}"><p style="margin:0 0 8px;font-weight:700">${esc(CFG.docTitle)}</p><table style="width:100%;border-collapse:collapse">${rows}</table></div>
