@@ -9,7 +9,7 @@ import pypdf
 from playwright.sync_api import sync_playwright
 
 url, out = sys.argv[1], sys.argv[2]
-fills = sys.argv[3:]  # optional "label=value" pairs; default fills first input + first textarea
+fills = sys.argv[3:]  # optional "Label=value" / "@Option" args; default fills first input + first textarea
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--host-resolver-rules=MAP unpauseai-demo.fly.dev 66.241.124.241"])
     ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, locale="de-DE", accept_downloads=True)
@@ -18,6 +18,9 @@ with sync_playwright() as p:
     pg.screenshot(path=out + "-form.png", full_page=True)
     if fills:
         for pair in fills:
+            if pair.startswith("@"):  # "@Option text" clicks a radio/checkbox option by its label
+                pg.get_by_text(pair[1:], exact=True).first.click()
+                continue
             label, value = pair.split("=", 1)
             pg.get_by_label(label, exact=False).first.fill(value)
     else:
