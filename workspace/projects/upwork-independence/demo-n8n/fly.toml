@@ -1,0 +1,50 @@
+# UnpauseAI demo n8n (uwi decision 11, 2026-11-30).
+# Sample data only. Client builds never run here: each client gets its own n8n.
+app = "unpauseai-demo"
+primary_region = "fra"
+
+[build]
+  image = "n8nio/n8n:2.49.9"
+
+[env]
+  N8N_HOST = "unpauseai-demo.fly.dev"
+  N8N_PROTOCOL = "https"
+  N8N_PORT = "5678"
+  N8N_WEBHOOK_URL = "https://unpauseai-demo.fly.dev/"
+  N8N_EDITOR_BASE_URL = "https://unpauseai-demo.fly.dev/"
+  N8N_PROXY_HOPS = "1"
+  GENERIC_TIMEZONE = "Europe/Berlin"
+  TZ = "Europe/Berlin"
+  # Nothing a prospect types into a demo form is kept.
+  EXECUTIONS_DATA_SAVE_ON_SUCCESS = "none"
+  EXECUTIONS_DATA_SAVE_ON_ERROR = "none"
+  EXECUTIONS_DATA_SAVE_ON_PROGRESS = "false"
+  EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS = "false"
+  N8N_DIAGNOSTICS_ENABLED = "false"
+  N8N_PERSONALIZATION_ENABLED = "false"
+  N8N_VERSION_NOTIFICATIONS_ENABLED = "false"
+  N8N_HIRING_BANNER_ENABLED = "false"
+  N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS = "true"
+
+[mounts]
+  source = "n8n_data"
+  destination = "/home/node/.n8n"
+
+[http_service]
+  internal_port = 5678
+  force_https = true
+  # Always on: a walk-in demo cannot wait for a cold start.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "60s"
+    interval = "30s"
+    method = "GET"
+    path = "/healthz"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

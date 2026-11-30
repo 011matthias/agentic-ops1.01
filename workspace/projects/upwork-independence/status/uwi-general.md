@@ -118,6 +118,7 @@ deleted 2026-09-05 on owner order; git history holds the last version.
 - `u6-offer-surface.md` — pricing/service pages from `pricing-tiers.json`
 - `u7-subcontracting.md` — starts when u5 exists (kit = contractor runbook)
 - `u9-hero-n8n-channel.md` — n8n node for HERO + templates + HERO partner listing
+- `u10-local-automation-walkins.md` — demo host, prospect pool, demos, cards, walk-ins
 
 ## Weekly acquisition-hours ledger (target ~14 h/wk)
 
