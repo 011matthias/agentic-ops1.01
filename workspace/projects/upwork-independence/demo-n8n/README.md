@@ -1,0 +1,35 @@
+# Demo n8n (UnpauseAI-owned)
+
+Deploy source for the n8n instance that hosts walk-in demos (uwi decision 11,
+2026-11-30). Sample data only; every client build runs in the client's own
+n8n, never here.
+
+- **Live:** https://unpauseai-demo.fly.dev (Fly app `unpauseai-demo`, region
+  `fra`, Fly account `matneumann07@gmail.com`)
+- **Machine:** shared-cpu-1x 1GB, always on (USD 7.73/mo) + 1GB encrypted
+  volume `n8n_data` at `/home/node/.n8n` (USD 0.15/mo), prices read
+  2026-11-30 from fly.io/docs/about/pricing
+- **Image:** `n8nio/n8n:2.49.9` (stable on 2026-11-30); bump the pin in
+  `fly.toml`, never `latest`
+- **Credentials:** local vault entry `n8n-demo-unpauseai` (owner login,
+  public-API key `agent-demo-builds`, and the `N8N_ENCRYPTION_KEY`, which is
+  also a Fly secret). No SMTP, so the vault is the only password recovery.
+- **Privacy:** no execution data is saved (success, error, progress, manual);
+  what a prospect types into a demo form is not kept.
+
+## Deploy
+
+From this folder in a clean checkout: `flyctl deploy --ha=false`. One
+machine only, because the volume (SQLite) attaches to one machine.
+
+## Smoke test
+
+Workflow `UTIL - Smoke Form` (kept active as a fixture) serves
+https://unpauseai-demo.fly.dev/form/smoke-test: one field, German labels, the
+"Demo, bitte keine echten Daten." line. It should render from a fresh
+browser at phone width and show "Form Submitted" after sending.
+
+From this laptop, IPv6 to every Fly host resets the TLS handshake (same for
+`brisken-expense-recon`), so a headless browser here needs
+`--host-resolver-rules=MAP unpauseai-demo.fly.dev 66.241.124.241`. Phones on
+mobile data are unaffected; a phone on the same home line may hang.

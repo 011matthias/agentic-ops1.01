@@ -22,3 +22,11 @@ accounts:
   resend_transactional:
     status: live
     note: transactional only; structurally unsuitable for cold outbound
+  demo_n8n_fly:
+    status: live
+    url: https://unpauseai-demo.fly.dev
+    detail: demo-n8n/README.md
+    note: >
+      Fly app unpauseai-demo (fra, shared-cpu-1x 1GB always on + 1GB volume,
+      ~USD 7.90/mo), n8n 2.49.9; walk-in demos on sample data only (decision
+      11). Created 2026-11-30; vault entry n8n-demo-unpauseai.
