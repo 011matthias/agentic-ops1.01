@@ -39,6 +39,12 @@ template (`DEMO - Beispielbetrieb Kältetechnik`, `/form/beispiel`). Every fact
 in a real spec comes from the business's own site, with the URL under
 `sources`.
 
+An optional `checklist` in the spec maps ticked options to items (for example
+the documents a tax client should bring); the result is one derived field that
+the confirmation quotes as `{<title>}` and that appears in the office preview
+and the PDF. `build_demo.py` rejects a checklist naming a field or option the
+form does not have.
+
 `uv run check_demo.py <form-url> <out-prefix> "Label=value" ...` drives a demo
 cold at phone width (fresh browser, no cookies), submits it, opens the PDF
 link and saves screenshots plus the PDF.

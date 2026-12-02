@@ -5,6 +5,19 @@ const d = $input.first().json;
 const skip = new Set(['submittedAt', 'formMode']);
 const show = (v) => (Array.isArray(v) ? v.join(', ') : String(v ?? ''));
 const fields = Object.fromEntries(Object.entries(d).filter(([k]) => !skip.has(k)).map(([k, v]) => [k, show(v)]));
+// Optional checklist: every ticked option adds its items to one derived field
+// (e.g. the documents a tax client should bring), which the confirmation can
+// quote as {title} and which lands in the office preview and the PDF.
+if (CFG.checklist) {
+  const c = CFG.checklist;
+  const items = [...(c.always || [])];
+  for (const [field, map] of Object.entries(c.from || {})) {
+    const v = d[field];
+    const picked = Array.isArray(v) ? v : (v == null || v === '' ? [] : [String(v)]);
+    for (const opt of picked) for (const it of map[opt] || []) if (!items.includes(it)) items.push(it);
+  }
+  fields[c.title] = items.map((x) => '- ' + x).join('\n');
+}
 const payload = Buffer.from(JSON.stringify({ f: fields, t: d.submittedAt })).toString('base64url');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fill = (t) => String(t ?? '').replace(/\{([^}]+)\}/g, (_, k) => fields[k] ?? '');

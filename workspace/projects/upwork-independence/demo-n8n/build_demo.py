@@ -18,6 +18,10 @@ The spec names a real business, so it lives in the primary clone's gitignored
               {"label": "Art", "type": "dropdown", "options": ["A", "B"]}],
    "sources": {"letterhead": "https://.../impressum"}}
 
+Optional "checklist": {"title": "Unterlagenliste", "always": ["..."],
+  "from": {"<field label>": {"<option>": ["item", ...]}}} turns ticked options into
+one derived list field; quote it in the confirmation as {Unterlagenliste}.
+
 Field types: text, textarea, email, number, date, dropdown, radio, checkbox.
 Prefer radio over dropdown: n8n shows an English "Select an option" on dropdowns.
 {Label} in confirmation/fileName is replaced by that field's value, {date} by
@@ -51,6 +55,17 @@ def load_spec(path: str) -> dict:
     for f in spec["fields"]:
         if f.get("type", "text") not in TYPES:
             sys.exit(f"field {f.get('label')!r}: unknown type {f.get('type')!r}")
+    check = spec.get("checklist")
+    if check:
+        options = {f["label"]: set(f.get("options", [])) for f in spec["fields"]}
+        if not check.get("title"):
+            sys.exit("checklist needs a title")
+        for field, mapping in check.get("from", {}).items():
+            if field not in options:
+                sys.exit(f"checklist: no field {field!r}")
+            unknown = set(mapping) - options[field]
+            if unknown:
+                sys.exit(f"checklist: {field!r} has no option(s) {sorted(unknown)}")
     return spec
 
 
@@ -69,7 +84,7 @@ def form_field(f: dict) -> dict:
 
 
 def workflow(spec: dict) -> dict:
-    cfg = {k: spec.get(k) for k in ("slug", "business", "color", "docTitle", "fileName", "letterhead", "confirmation")}
+    cfg = {k: spec.get(k) for k in ("slug", "business", "color", "docTitle", "fileName", "letterhead", "confirmation", "checklist")}
     head = f"const CFG = {json.dumps(cfg, ensure_ascii=False)};\n"
     result_js = head + (HERE / "demo_result.js").read_text(encoding="utf-8")
     pdf_js = (HERE / "pdfgen.js").read_text(encoding="utf-8") + "\n" + head + (HERE / "demo_pdf.js").read_text(encoding="utf-8")
