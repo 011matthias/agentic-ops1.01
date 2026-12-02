@@ -26,12 +26,14 @@ Field types: text, textarea, email, number, date, dropdown, radio, checkbox.
 Prefer radio over dropdown: n8n shows an English "Select an option" on dropdowns.
 {Label} in confirmation/fileName is replaced by that field's value, {date} by
 the submission date. The demo serves /form/<slug>; its PDF link /webhook/<slug>/pdf.
-Credentials: vault entry n8n-demo-unpauseai (field api_key).
+Credentials: vault entry n8n-demo-unpauseai (field api_key), read with
+`vault.py field`, so the vault must be remembered on this PC.
 """
 
 import json
 import pathlib
 import re
+import subprocess
 import sys
 import uuid
 
@@ -125,8 +127,13 @@ def workflow(spec: dict) -> dict:
 
 
 def api_key() -> str:
-    vault = json.loads((pathlib.Path.home() / ".passwords.json").read_text(encoding="utf-8"))
-    return vault["n8n-demo-unpauseai"]["api_key"]
+    # The vault is encrypted and synced; `vault.py field` opens it with the key
+    # remembered on this PC and prints only the value, captured here.
+    r = subprocess.run(["uv", "run", "-q", str(pathlib.Path.home() / "vault.py"), "field",
+                        "n8n-demo-unpauseai", "api_key"], capture_output=True, text=True)
+    if r.returncode or not r.stdout:
+        sys.exit(f"vault: {r.stderr.strip() or 'empty api_key'}")
+    return r.stdout
 
 
 def main() -> None:
