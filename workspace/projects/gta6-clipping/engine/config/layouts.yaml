@@ -51,3 +51,9 @@ lacy:
   cam_crop: [12, 0, 469, 278]      # 1080:640 innerhalb, Kopf mittig
   gameplay: [0, 0, 1920, 1080]
   calibrated: "2026-11-20, VOD 2932194507 bei 2:02:23"
+
+nickeh30:
+  facecam: [0, 215, 440, 465]      # freigestellt links, EH-Balken darunter bei y 650-680
+  cam_crop: [0, 215, 540, 320]     # Kopf mit Kopfhörern bis Mikro, 1080:640
+  gameplay: [440, 0, 1480, 1080]   # rechts der Cam, sonst erkennt follow ihn als Person
+  calibrated: "2026-12-03, VOD 2945368698 bei 2:51:52"
