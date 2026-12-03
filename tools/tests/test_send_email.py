@@ -22,8 +22,10 @@ def test_sender_hard_pinned_to_own_mailbox():
 def test_env_file_points_at_primary_clone_not_relative():
     # worktrees have no gitignored files; the path must be absolute into
     # the primary clone
-    assert se.ENV_FILE.lower().startswith(r"c:\users")
-    assert "agentic-ops1\\workspace\\clients\\brisken\\context" in se.ENV_FILE
+    from pathlib import Path
+    assert Path(se.ENV_FILE).is_absolute()
+    assert Path(se.ENV_FILE) == (Path.home() / "Repo" / "agentic-ops1" / "workspace" / "clients"
+                                 / "brisken" / "context" / ".env")
 
 
 def test_parse_env_file():

@@ -62,10 +62,10 @@ import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-MEMORY_DIR = Path(
-    r"C:\Users\neuma_p1qrsic\.claude\projects"
-    r"\c--Users-neuma-p1qrsic-Repo-agentic-ops1\memory"
-)
+sys.path.insert(0, str(REPO / "tools"))
+from memory_audit import default_memory_dir  # noqa: E402  (autoMemoryDirectory, then the repo slug)
+
+MEMORY_DIR = default_memory_dir()
 EVALS_HOME = ".scratch/evals"
 ANSWER_KEY_RX = re.compile(r"^##\s+Expected agent behavior\s*$", re.MULTILINE)
 GEN_TIMEOUT_S = 300

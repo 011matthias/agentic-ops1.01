@@ -55,6 +55,7 @@ import argparse
 import datetime
 import importlib.util
 import json
+import ntpath
 import os
 import re
 import subprocess
@@ -62,8 +63,10 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-SENSOR_CHECKOUT = r"C:\Users\neuma_p1qrsic\Repo\agentic-ops1"
-UV_EXE = r"C:\Users\neuma_p1qrsic\.local\bin\uv.exe"
+# Windows paths on any OS: they feed a Windows scheduled-task registration
+_PROFILE = os.environ.get("USERPROFILE") or os.path.expanduser("~")
+SENSOR_CHECKOUT = ntpath.join(_PROFILE, "Repo", "agentic-ops1")
+UV_EXE = ntpath.join(_PROFILE, ".local", "bin", "uv.exe")
 SWEEP_LOG = Path.home() / ".repo-sweep.log"
 
 REGISTRATION = f"""Register-ScheduledTask -TaskName "AgenticOpsWeeklySynthesis" `

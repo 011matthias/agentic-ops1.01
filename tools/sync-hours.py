@@ -29,7 +29,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 REPOS = [
-    ("agentic-ops", Path("c:/Users/neuma_p1qrsic/Repo/agentic-ops1"), "011matthias"),
+    ("agentic-ops", Path.home() / "Repo" / "agentic-ops1", "011matthias"),
 ]
 
 SESSION_GAP_MIN = 30

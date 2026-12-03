@@ -74,6 +74,14 @@ def default_memory_dir() -> Path:
     env = os.environ.get("AGENTIC_OPS_MEMORY_DIR")
     if env:
         return Path(env)
+    try:  # set by tools/second_machine.py: one OneDrive folder shared by both machines
+        import json
+        custom = json.loads((Path.home() / ".claude" / "settings.json").read_text(encoding="utf-8")) \
+            .get("autoMemoryDirectory")
+    except (OSError, ValueError):
+        custom = None
+    if custom:
+        return Path(os.path.expanduser(custom))
     slug = re.sub(r"[^A-Za-z0-9]", "-", str(REPO))
     projects = Path.home() / ".claude" / "projects"
     if projects.is_dir():

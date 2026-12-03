@@ -48,7 +48,7 @@ If the status reports `LOCKED`, the workbook is open in Excel. Close just that
 workbook without disturbing the user's other windows, then re-run:
 
 ```powershell
-$p=(Get-ChildItem "C:\Users\neuma_p1qrsic\Repo\agentic-ops1\workspace\hours-tracker\hours-tracker-20*.xlsx" | Sort-Object Name | Select-Object -Last 1).FullName
+$p=(Get-ChildItem "$HOME\Repo\agentic-ops1\workspace\hours-tracker\hours-tracker-20*.xlsx" | Sort-Object Name | Select-Object -Last 1).FullName
 [Runtime.InteropServices.Marshal]::BindToMoniker($p).Close($false)
 ```
 
@@ -128,7 +128,7 @@ openpyxl leaves the formula cache blank (normal resting state); confirm the
 numbers actually compute by reopening through Excel and checking the totals tie:
 
 ```powershell
-$p=(Get-ChildItem "C:\Users\neuma_p1qrsic\Repo\agentic-ops1\workspace\hours-tracker\hours-tracker-20*.xlsx" | Sort-Object Name | Select-Object -Last 1).FullName
+$p=(Get-ChildItem "$HOME\Repo\agentic-ops1\workspace\hours-tracker\hours-tracker-20*.xlsx" | Sort-Object Name | Select-Object -Last 1).FullName
 $xl=New-Object -ComObject Excel.Application; $xl.Visible=$false; $xl.DisplayAlerts=$false
 $wb=$xl.Workbooks.Open($p,$false,$true); $xl.CalculateFull()
 foreach($ws in $wb.Sheets){$s=$ws.Name; if($s -notin @("_meta")){

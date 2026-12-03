@@ -63,9 +63,9 @@ import time
 REPOS = [
     # placement: untracked files must pass .claude/hooks/file-placement-gate.py
     # silently (the gate encodes this repo's home map, not the others').
-    {"path": r"C:\Users\neuma_p1qrsic\Repo\agentic-ops1", "policy": "pr", "placement": True},
-    {"path": r"C:\Users\neuma_p1qrsic\Repo\video-gen", "policy": "push"},
-    {"path": r"C:\Users\neuma_p1qrsic\Repo\agentic-dev1", "policy": "push"},
+    {"path": os.path.join(os.path.expanduser("~"), "Repo", "agentic-ops1"), "policy": "pr", "placement": True},
+    {"path": os.path.join(os.path.expanduser("~"), "Repo", "video-gen"), "policy": "push"},
+    {"path": os.path.join(os.path.expanduser("~"), "Repo", "agentic-dev1"), "policy": "push"},
 ]
 
 LOG_FILE = os.path.join(os.path.expanduser("~"), ".repo-sweep.log")

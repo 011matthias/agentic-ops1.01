@@ -31,11 +31,12 @@ import os
 import sys
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 SENDER = "matthias.silva@brisken.com"  # HARD PIN -- never parameterize
 DEFAULT_TO = "matthias.silva@brisken.com"
-ENV_FILE = (r"C:\Users\neuma_p1qrsic\Repo\agentic-ops1"
-            r"\workspace\clients\brisken\context\.env")
+ENV_FILE = str(Path.home() / "Repo" / "agentic-ops1" / "workspace" / "clients"
+               / "brisken" / "context" / ".env")
 GRAPH_KEYS = ("BRISKEN_TENANT_ID", "BRISKEN_GRAPH_CLIENT_ID",
               "BRISKEN_GRAPH_CLIENT_SECRET")
 
