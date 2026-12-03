@@ -1,0 +1,81 @@
+# GTA6 daily run
+
+One Claude Code session a day fills the next three fixed slots (owner 2026-12-03:
+"daily run"). The Windows task `GTA6DailyRun` starts it at 13:00 through the
+machine-local launcher `~/.local/bin/gta6-daily.ps1`, which reads this file from
+`origin/main` and opens Claude Code in a minimized window of the primary checkout.
+Remote Control lists the session in the Claude app, so the approval question in
+step 9 reaches the owner's phone. Answer in plain English.
+
+## Standing owner rules
+
+- Post only what the owner approved in this session, per video, after the 720p
+  previews went out with SendUserFile. Never `publish --go` without that answer.
+- English clips. The title names the streamer as in the register; the hook names
+  GTA6. About one minute, never over 60 s.
+- Gameplay fills the lower band, the main object stays fully visible, no blur.
+  `--accept-band REASON` only for a menu that is part of the moment (weapon wheel in
+  a fight, in-game phone app); `--accept-edge REASON` only for an object at the edge
+  of a gameplay rect that stops before the streamer's cam or overlay, and only after
+  looking at stills at the flagged times.
+- Reject: anything that is not GTA gameplay (VODs also carry other games, chat, the
+  PS5 home screen, browser games, esports co-streams), strip clubs, sex scenes,
+  nudity, cutscenes, finale spoilers and the end credits, and moments that mock a
+  real person.
+- Slots 20:00, 00:00 and 02:00 German time; `clipengine publish` takes the next free
+  one. YouTube is scheduled by `publishAt`; the owner posts TikTok from the iCloud
+  folder at the time in the file name.
+- No API LLM costs: judging happens in this session, from contact sheets and
+  transcripts.
+- The repo is public: no tokens, addresses, account, channel or video ids in tracked
+  files.
+
+## Steps
+
+0. **Worktree.** Work in `../agentic-ops1-gta6-daily`, detached on `origin/main`:
+   `git worktree add --detach <path> origin/main` if it is missing, otherwise
+   `git -C <path> fetch origin` and `git -C <path> switch --detach origin/main`. Run
+   the engine as `uv run --directory <path>\workspace\projects\gta6-clipping\engine
+   [--extra gpu|publish|dev] clipengine ...` with `$env:VIRTUAL_ENV=''`. Data and the
+   gitignored context come from the primary checkout on their own. Absolute paths,
+   no Set-Location. A code or config change goes on its own `client/gta6-clipping/...`
+   branch in that worktree, PR, merge on green.
+1. **Leftovers.** READY videos from an earlier day that were never posted (in
+   `engine/data/ready/`, no row in the `posts` table) join today's approval question.
+2. **Watch.** `clipengine watch`.
+3. **Fetch.** `clipengine fetch --days 2 --top 3 --min-views 800 --dry-run`. If it
+   plans fewer than 8 sections, lower `--min-views` to 300. Then run it without
+   `--dry-run`. Already fetched sections are skipped.
+4. **Analyze.** `clipengine analyze` (`--extra gpu`).
+5. **Judge.** Per new package in `engine/data/review/{id}/`: a 4x2 contact sheet of its
+   8 stills (ffmpeg concat demuxer, `scale=640:360,tile=4x2`; drawtext crashes, leave
+   it out), plus `meta.json` (streamer, clip title, views) and `transcript.txt`. Clip
+   titles that do not sound like GTA usually are not. Write a verdict file per package
+   (keep: category, three hooks, title, notes, in_s, out_s; reject: notes) and record
+   it with `clipengine judge ID --file F`. Keep the three or four best by fit and views.
+6. **New streamer?** No profile in `config/layouts.yaml`: measure cam and gameplay rect
+   on a gridded still (`drawgrid=w=160:h=120`), add the profile like the existing ones,
+   render to check, then PR.
+7. **Render.** `clipengine render ID` (`--extra gpu`). On a failure read `check.json`,
+   look at stills at the flagged times, then re-render with a written reason or drop
+   the moment. At most three attempts per video.
+8. **Check and preview.** Stills of each READY video: cam band, nothing foreign in the
+   gameplay band, hook in the first 3 s, a clean ending. 720p preview
+   (`scale=720:1280`, `h264_nvenc -b:v 4M`) into the session scratchpad; open each
+   with Start-Process and send all with SendUserFile (`status: proactive`).
+9. **Ask.** AskUserQuestion, multiSelect, one option per video: slot and short title as
+   the label, one line on what happens plus any visible flaw as the description.
+10. **Publish.** `clipengine publish ID ...` (`--extra publish`) as a dry run, then
+    with `--go` for the approved ids only. Confirm every read-back line (YouTube private
+    with publishAt, file and caption in the iCloud folder). If YouTube answers
+    `invalid_grant`, the token is gone: start `engine/data/publish/yt_consent.py`
+    (argument: the project's `context/` folder) hidden with `PYTHONUNBUFFERED=1`, give
+    the owner the link from its log (it only completes on this PC; from the phone, the
+    owner pastes back the final localhost address and you request it locally), wait for
+    "token saved", then publish again.
+11. **Close.** One short reply: what is booked (slot, title), what was rejected in one
+    line, and, when fewer than three keepers came in, the top of
+    `clipengine suggest --since 72h` as a register suggestion for the owner.
+
+Clean up after yourself: previews and contact sheets stay in the scratchpad, nothing
+new in tracked files except a deliberate PR.
