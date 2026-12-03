@@ -4,7 +4,7 @@ workstream: p2-lovable-rebuild
 group: lead-generation
 spec: p2
 state: active
-updated: 2026-09-10
+updated: 2026-12-03
 general_ref: status/p2-lead-gen-general.md
 ---
 
@@ -46,8 +46,11 @@ Everything below has to keep resolving, byte-identical where marked.
 - **Legal PDFs, byte-identical at the same paths** (`website/docs/`, the
   footer publishes them and GDPR Art. 13/14 makes them load-bearing):
   `brisken-cloud-services-gtc.pdf` 522,555 b;
-  `brisken-privacy-statement-2021.pdf` 203,542 b;
-  `brisken-privacy-statement-2018.pdf` 589,769 b;
+  `brisken-privacy-statement.pdf` (the approved P09-A v2.0, effective
+  2026-04-30, at a stable unversioned path since 2026-12-03; a future version
+  replaces the file, never the path; the 2018 and 2021 statements were removed
+  that day and their URLs, plus `/privacy`, `/privacy-policy` and
+  `/privacy-statement`, redirect here);
   `brisken-market-data-hub-terms.pdf` 215,208 b;
   `brisken-accenture-case-study.pdf` 2,297,668 b (largest asset in the estate,
   inside Lovable's 10 MB per-file limit).
