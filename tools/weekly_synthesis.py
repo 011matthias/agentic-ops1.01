@@ -62,8 +62,8 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-SENSOR_CHECKOUT = r"C:\Users\neuma_p1qrsic\Repo\agentic-ops1"
-UV_EXE = r"C:\Users\neuma_p1qrsic\.local\bin\uv.exe"
+SENSOR_CHECKOUT = str(Path.home() / "Repo" / "agentic-ops1")
+UV_EXE = str(Path.home() / ".local" / "bin" / "uv.exe")
 SWEEP_LOG = Path.home() / ".repo-sweep.log"
 
 REGISTRATION = f"""Register-ScheduledTask -TaskName "AgenticOpsWeeklySynthesis" `

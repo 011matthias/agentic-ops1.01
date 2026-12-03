@@ -20,7 +20,7 @@ You read Brisken mail so the main loop does not have to rebuild Graph scripts, a
 Run from the repo root. Always set the credentials path first, because a worktree does not carry the gitignored `context/`:
 
 ```bash
-export BRISKEN_ENV_FILE="C:/Users/neuma_p1qrsic/Repo/agentic-ops1/workspace/clients/brisken/context/.env"
+export BRISKEN_ENV_FILE="$USERPROFILE/Repo/agentic-ops1/workspace/clients/brisken/context/.env"
 ```
 
 | Question | Command |

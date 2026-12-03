@@ -32,7 +32,7 @@ Do not run two of these against the same browser profile at once.
 
 ## Install and update (this machine)
 
-Installed 2026-09-15 as `C:\Users\neuma_p1qrsic\.local\bin\pinchtab.exe`
+Installed 2026-09-15 as `~\.local\bin\pinchtab.exe`
 (that directory is on the user PATH, so PowerShell, Git Bash and `uv run`
 subprocesses all find `pinchtab`). Installed from the GitHub release, not npm:
 the npm package's postinstall also copies a stock `pinchtab` skill into

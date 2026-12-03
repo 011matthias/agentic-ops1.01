@@ -49,7 +49,7 @@ Also `Read` any open draft in `workspace/clients/{client}/context/drafts/*.md` (
 
 ### Step 3 — Load comms feedback memories
 
-`Read` these memory files from `C:\Users\neuma_p1qrsic\.claude\projects\c--Users-neuma-p1qrsic-Repo-agentic-ops1\memory\`:
+`Read` these memory files from the shared memory folder `~\OneDrive\ClaudeMemory\agentic-ops1\` (the `autoMemoryDirectory` in `~\.claude\settings.json`; give `Read` the absolute path, `~` = `$USERPROFILE`):
 - `feedback_client_comms_tone.md`
 - `feedback_negotiation_posture.md`
 - `feedback_anchor_on_clients_words.md`

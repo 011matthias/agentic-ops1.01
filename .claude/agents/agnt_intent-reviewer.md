@@ -56,7 +56,7 @@ Note the lengths and recipients. If the plan section names a recipient (a client
 
 ### Step 2 — Load the intent-class memories
 
-`Read` these memory files from `C:\Users\neuma_p1qrsic\.claude\projects\c--Users-neuma-p1qrsic-Repo-agentic-ops1\memory\`:
+`Read` these memory files from the shared memory folder `~\OneDrive\ClaudeMemory\agentic-ops1\` (the `autoMemoryDirectory` in `~\.claude\settings.json`; give `Read` the absolute path, `~` = `$USERPROFILE`):
 - `feedback_anchor_on_clients_words.md`
 - `feedback_negotiation_posture.md`
 - `feedback_ask_before_assuming_identity.md`

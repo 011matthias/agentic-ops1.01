@@ -53,7 +53,7 @@ TOOLS = REPO / "tools"
 APP = REPO / "workspace" / "projects" / "local-web" / "app"
 DIST = APP / "dist"
 HOST = "https://local-web-ka.fly.dev"
-FLYCTL = r"C:\Users\neuma_p1qrsic\.fly\bin\flyctl.exe"
+FLYCTL = shutil.which("flyctl") or str(Path.home() / ".fly" / "bin" / "flyctl.exe")
 IMPECCABLE_PIN = "impeccable@2.3.2"  # version-pinned: npx must not float to an unreviewed release
 
 ASSET_RE = re.compile(r"/_astro/[A-Za-z0-9._-]+\.(?:webp|js|css)")

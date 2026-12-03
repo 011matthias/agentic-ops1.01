@@ -74,7 +74,7 @@ jobs:
               - 'workspace/projects/vinted-reselling/**'
       - name: Run enforcement-layer test suite
         if: github.event_name != 'pull_request' || steps.filter.outputs.suite == 'true'
-        run: uv run --no-project --with pytest --with python-pptx --with requests --with httpx --with pyyaml --with openpyxl pytest tools/tests
+        run: uv run --no-project --with pytest --with python-pptx --with requests --with httpx --with pyyaml --with openpyxl --with cryptography pytest tools/tests
 
   secrets:
     name: Secret scan (gitleaks)
