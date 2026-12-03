@@ -403,10 +403,10 @@ nothing else changed that day.
 
 11. **brisken.com, www, onepilot.** New TanStack Start project; the four
     pages rebuilt by prompt from the live site; `public/docs/` carries the
-    five legal PDFs verbatim (`brisken-cloud-services-gtc.pdf`,
-    `brisken-privacy-statement-2021.pdf`,
-    `brisken-privacy-statement-2018.pdf`,
-    `brisken-market-data-hub-terms.pdf`,
+    legal PDFs verbatim (`brisken-cloud-services-gtc.pdf`,
+    `brisken-privacy-statement.pdf`, the approved v2.0 at a stable path since
+    2026-12-03, with the 2018/2021 URLs and `/privacy-policy` redirecting to
+    it, `brisken-market-data-hub-terms.pdf`,
     `brisken-accenture-case-study.pdf`); the 18 Wix-era paths as loader
     redirects with status 301; the demo form sends a notification to tools@
     through Lovable's built-in email (a workspace admin adds
