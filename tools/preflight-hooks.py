@@ -59,7 +59,7 @@ PATTERNS = ("pattern rules lint",
 PYTEST = ("enforcement-layer pytest suite",
           ["uv", "run", "--no-project", "--with", "pytest", "--with", "python-pptx",
            "--with", "requests", "--with", "httpx", "--with", "pyyaml",
-           "--with", "openpyxl",
+           "--with", "openpyxl", "--with", "cryptography",
            "pytest", "tools/tests"])
 
 

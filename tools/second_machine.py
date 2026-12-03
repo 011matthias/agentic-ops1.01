@@ -715,7 +715,7 @@ def _install_plugins(p: dict) -> None:
     for m in p.get("marketplaces", []):
         subprocess.run([claude, "plugin", "marketplace", "add", m["source"]], capture_output=True)
     for pid in p.get("plugins", []):
-        r = subprocess.run([claude, "plugin", "install", pid], capture_output=True, text=True)
+        r = subprocess.run([claude, "plugin", "install", pid], capture_output=True, text=True, encoding="utf-8", errors="replace")
         print(f"plugin {pid}: {'ok' if r.returncode == 0 else 'FAILED ' + (r.stderr or r.stdout).strip()[:200]}")
 
 
