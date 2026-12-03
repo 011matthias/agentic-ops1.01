@@ -281,6 +281,29 @@ def test_ytdlp_retries_a_reset_connection_through_the_cli(con, env, helix, twitc
     assert tuple(row) == ("fetched", "alpha/v1/sections/3565-3625.mp4")
 
 
+def test_every_download_is_capped_at_1080p_through_the_cli(con, env, helix, twitch, http):
+    # 2026-12-03: "-f b" took CohhCarnage's 2560x1440 rendition, and the renderer's crops are
+    # in 1920x1080 source pixels, so his cam and gameplay would have been cut in the wrong place
+    seed(helix, env, con, twitch, http)
+    calls = []
+
+    def fake_run(args, **kw):
+        calls.append(args)
+        path = Path(args[args.index("-o") + 1].replace("%(ext)s", "mp4"))
+        path.write_bytes(b"\0")
+        return subprocess.CompletedProcess(args, 0, f"{path}\n", "")
+
+    # the length check is not under test here: every probe answers 60 s
+    run(["fetch"], con, twitch=twitch, downloader=YtDlp(run=fake_run, sleep=lambda s: None),
+        probe=lambda p: Probe(60.0, 1920, 1080, True, True))
+    formats = {("section" if "--download-sections" in a else "clip"): a[a.index("-f") + 1]
+               for a in calls}
+    assert set(formats) == {"section", "clip"}
+    for kind, fmt in formats.items():
+        assert fmt.split("/")[0].endswith("[height<=1080]"), (kind, fmt)
+    assert "[format_id!^=portrait]" in formats["clip"]
+
+
 def test_a_hung_download_fails_its_section_not_the_run(con, env, helix, twitch, http, capsys):
     seed(helix, env, con, twitch, http)
 

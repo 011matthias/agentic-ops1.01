@@ -112,6 +112,13 @@ def run_killing_tree(args, *, timeout: float, **kw) -> subprocess.CompletedProce
     return subprocess.CompletedProcess(args, proc.returncode, out, err)
 
 
+# The renderer's layouts and crops are in 1920x1080 source pixels. "Best" took CohhCarnage's
+# 2560x1440 source rendition (2026-12-03), so every download is capped at 1080p. Clips also
+# come as Twitch's own auto-cropped "portrait-*" renditions, never wanted.
+SECTION_FORMAT = "b[height<=1080]/b"
+CLIP_FORMAT = "b[format_id!^=portrait][height<=1080]/b[format_id!^=portrait]/b"
+
+
 class YtDlp:
     """yt-dlp from the engine's own environment, retried on transient failures."""
 
@@ -124,13 +131,12 @@ class YtDlp:
         # live edge, take that segment's time as zero and wait for a start it never reaches
         # (KaiCenat hour 8:35 of a 30 h stream hung with 0 bytes, 2026-11-19). Starting at
         # segment 0 seeks like a finished VOD (13 s; the clip sat where planned, corr 0.94).
-        return self._download(url, stem, ["-f", "b", "--download-sections",
+        return self._download(url, stem, ["-f", SECTION_FORMAT, "--download-sections",
                                           f"*{start:.1f}-{end:.1f}",
                                           "--downloader-args", "ffmpeg_i:-live_start_index 0"])
 
     def clip(self, url: str, stem: Path) -> Path:
-        # Clips also come as Twitch's own auto-cropped "portrait-*" renditions.
-        return self._download(url, stem, ["-f", "b[format_id!^=portrait]/b"])
+        return self._download(url, stem, ["-f", CLIP_FORMAT])
 
     def _download(self, url: str, stem: Path, extra: list[str]) -> Path:
         stem.parent.mkdir(parents=True, exist_ok=True)
