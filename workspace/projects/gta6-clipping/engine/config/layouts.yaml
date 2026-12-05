@@ -57,3 +57,15 @@ nickeh30:
   cam_crop: [0, 215, 540, 320]     # Kopf mit Kopfhörern bis Mikro, 1080:640
   gameplay: [440, 0, 1480, 1080]   # rechts der Cam, sonst erkennt follow ihn als Person
   calibrated: "2026-12-03, VOD 2945368698 bei 2:51:52"
+
+aryssa614:
+  facecam: [0, 230, 422, 640]      # Rechteck links, Minikarte darunter ab y 885
+  cam_crop: [45, 335, 360, 213]    # Kopf und Schultern, 1080:640
+  gameplay: [430, 0, 1290, 1080]   # rechts der Cam, ohne den Sub-Sticker oben rechts (x 1730-1895)
+  calibrated: "2026-12-05, VOD 2947955191 bei 4:15:50 und 6:46:36"
+
+cohhcarnage:
+  facecam: [0, 340, 430, 372]      # freigestellt links mit Pilz-Deko, rosa Balken bei y 683-710
+  cam_crop: [0, 420, 380, 225]     # Mütze bis Shirt, 1080:640
+  gameplay: [440, 0, 1170, 1080]   # rechts der Cam, ohne die Watch-Stream-Karte rechts (x 1620-1860)
+  calibrated: "2026-12-05, VOD 2949851855 bei 1:03:34; 1080p (1440p-Quellen vor dem Cap passen nicht)"
