@@ -4,7 +4,10 @@ One Claude Code session a day fills the next three fixed slots (owner 2026-12-03
 "daily run"). The Windows task `GTA6DailyRun` starts it at 13:00 through the
 machine-local launcher `~/.local/bin/gta6-daily.ps1`, which reads this file from
 `origin/main` and opens Claude Code in a minimized window of the primary checkout.
-Remote Control lists the session in the Claude app, so the approval question in
+The run uses no MCP server: the launcher passes `--settings` with every `.mcp.json`
+server disabled, because an unapproved server there stops the minimized session at
+an approval screen nobody sees. A task start missed while the PC sleeps runs a few
+minutes after it wakes. Remote Control lists the session in the Claude app, so the approval question in
 step 9 reaches the owner's phone. Answer in plain English.
 
 ## Standing owner rules
