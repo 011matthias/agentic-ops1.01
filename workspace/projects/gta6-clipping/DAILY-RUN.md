@@ -45,6 +45,10 @@ step 9 reaches the owner's phone. Answer in plain English.
    branch in that worktree, PR, merge on green.
 1. **Leftovers.** READY videos from an earlier day that were never posted (in
    `engine/data/ready/`, no row in the `posts` table) join today's approval question.
+   Then `clipengine tidy`: drops whose slot passed 6 h ago move with their caption to
+   `gepostet/YYYY-MM/` in the iCloud folder, so only upcoming posts stay on top
+   (publish `--go` does it again). Run tidy and publish from the PowerShell tool: from
+   the Bash tool an iCloud move reported success and did not land (2026-12-05).
 2. **Watch.** `clipengine watch`.
 3. **Fetch.** `clipengine fetch --days 2 --top 3 --min-views 800 --dry-run`. If it
    plans fewer than 8 sections, lower `--min-views` to 300. Then run it without

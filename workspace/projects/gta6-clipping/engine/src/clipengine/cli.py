@@ -311,7 +311,30 @@ def cmd_publish(args, con, *, youtube=None, now: datetime | None = None) -> int:
         print(f"  scheduled {p.video} for {p.slot:%Y-%m-%d %H:%M}, dropped {p.tiktok_name}.mp4")
     for problem in problems:
         print(f"  ! {problem}")
+    try:  # the uploads stand; a filing problem is only reported
+        report_tidy(tiktok, pub.tidy_tiktok(tiktok, now))
+    except (pub.PublishError, OSError) as exc:
+        print(f"  ! tidy: {exc}")
     return 1 if problems else 0
+
+
+def report_tidy(tiktok: Path, moves) -> None:
+    for src, dst in moves:
+        print(f"  filed {src.name} -> {dst.parent.relative_to(tiktok).as_posix()}/")
+
+
+def cmd_tidy(args, con, *, now: datetime | None = None) -> int:
+    from . import publish as pub
+
+    tiktok = Path(args.tiktok_dir) if args.tiktok_dir else config.tiktok_dir()
+    try:
+        moves = pub.tidy_tiktok(tiktok, now or pub.now_utc(), go=not args.dry_run)
+    except (pub.PublishError, OSError) as exc:
+        raise UsageError(f"tidy: {exc}") from exc
+    report_tidy(tiktok, moves)
+    print(f"{len(moves)} file(s) {'to file (dry run)' if args.dry_run else 'filed'} "
+          f"under {pub.POSTED}/")
+    return 0
 
 
 def cmd_reject(args, con) -> int:
@@ -406,13 +429,18 @@ def build_parser() -> argparse.ArgumentParser:
                                    "(default: the next free one)")
     pb.add_argument("--tiktok-dir", help="default: ~/iCloudDrive/GTA6 TikTok")
     pb.add_argument("--go", action="store_true", help="upload and drop (default: dry run)")
+
+    td = sub.add_parser("tidy", help="file TikTok drops whose slot passed 6 h ago under "
+                                     "gepostet/YYYY-MM/ (publish --go does this too)")
+    td.add_argument("--tiktok-dir", help="default: ~/iCloudDrive/GTA6 TikTok")
+    td.add_argument("--dry-run", action="store_true", help="list, move nothing")
     return p
 
 
 COMMANDS = {"watch": cmd_watch, "list": cmd_list, "suggest": cmd_suggest,
             "approve": cmd_approve, "reject": cmd_reject, "fetch": cmd_fetch,
             "analyze": cmd_analyze, "judge": cmd_judge, "render": cmd_render,
-            "publish": cmd_publish}
+            "publish": cmd_publish, "tidy": cmd_tidy}
 
 
 def main(argv: list[str] | None = None) -> int:

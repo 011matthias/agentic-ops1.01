@@ -216,6 +216,37 @@ def drop_tiktok(p: Plan, dest: Path) -> Path:
     return target
 
 
+POSTED = "gepostet"  # the owner's own subfolder of the TikTok folder (2026-12-05)
+GRACE = timedelta(hours=6)  # the owner posts at the slot time; filing waits a while
+DROP_NAME = re.compile(r"^(\d{4}-\d{2})-(\d{2}) (\d{2})-(\d{2}) .+\.(?:mp4|txt)$")
+
+
+def tidy_tiktok(dest: Path, now: datetime, *, go: bool = True) -> list[tuple[Path, Path]]:
+    """File every drop whose slot passed GRACE ago under gepostet/YYYY-MM/ (owner 2026-12-05).
+
+    Only names drop_tiktok writes ("YYYY-MM-DD HH-MM id.mp4|txt") move; anything else
+    the owner keeps in the folder stays put, and nothing is ever overwritten.
+    """
+    moves: list[tuple[Path, Path]] = []
+    if not dest.is_dir():
+        return moves
+    for f in sorted(dest.iterdir()):
+        m = DROP_NAME.match(f.name)
+        if not m or not f.is_file():
+            continue
+        slot = datetime.strptime(f"{m[1]}-{m[2]} {m[3]}:{m[4]}", "%Y-%m-%d %H:%M")
+        if slot.replace(tzinfo=TZ) + GRACE > now:
+            continue
+        target = dest / POSTED / m[1] / f.name
+        if target.exists():
+            raise PublishError(f"{POSTED}/{m[1]}/{f.name} already exists; not overwriting")
+        moves.append((f, target))
+        if go:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            f.rename(target)
+    return moves
+
+
 def publish(con: sqlite3.Connection, plans: list[Plan], *, youtube: YouTube, channel: str,
             tiktok_dir: Path) -> list[str]:
     """Upload, record, drop, then read every upload back; returns the read-back problems."""
