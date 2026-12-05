@@ -198,3 +198,55 @@ def test_a_read_back_without_the_slot_fails_the_run(pub, capsys):
     make_ready("m1-f1")
     assert run(["publish", "m1-f1", "--go"], pub, youtube=yt, now=NOW) == 1
     assert "expected private / 2026-11-20T19:00:00Z" in capsys.readouterr().out
+
+
+# --- filing posted drops (owner 2026-12-05) -----------------------------------------
+
+def put(folder, *names):
+    folder.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        (folder / name).write_text("x", encoding="utf-8")
+
+
+def names(folder):
+    return sorted(p.name for p in folder.iterdir() if p.is_file())
+
+
+def test_tidy_files_drops_six_hours_past_their_slot_by_month(pub, tmp_path, capsys):
+    folder = tmp_path / "tiktok"
+    put(folder, "2026-10-31 20-00 m1-f1.mp4", "2026-10-31 20-00 m1-f1.txt",
+        "2026-11-20 02-00 m2-f1.mp4",   # 01:00Z, 14 h before NOW
+        "2026-11-20 12-00 m4-f1.mp4",   # 11:00Z, 4 h before NOW: inside the grace
+        "2026-11-20 20-00 m3-f1.mp4",   # tonight
+        "m5-f1.mp4", "notes.txt")       # not drop names: the owner's own files stay
+    assert run(["tidy"], pub, now=NOW) == 0
+    posted = folder / "gepostet"
+    assert names(posted / "2026-10") == ["2026-10-31 20-00 m1-f1.mp4",
+                                         "2026-10-31 20-00 m1-f1.txt"]
+    assert names(posted / "2026-11") == ["2026-11-20 02-00 m2-f1.mp4"]
+    assert names(folder) == ["2026-11-20 12-00 m4-f1.mp4", "2026-11-20 20-00 m3-f1.mp4",
+                             "m5-f1.mp4", "notes.txt"]
+    assert "3 file(s) filed under gepostet/" in capsys.readouterr().out
+
+
+def test_tidy_dry_run_moves_nothing_and_never_overwrites(pub, tmp_path):
+    folder = tmp_path / "tiktok"
+    put(folder, "2026-11-19 20-00 m1-f1.mp4")
+    assert run(["tidy", "--dry-run"], pub, now=NOW) == 0
+    assert names(folder) == ["2026-11-19 20-00 m1-f1.mp4"]
+    put(folder / "gepostet" / "2026-11", "2026-11-19 20-00 m1-f1.mp4")
+    with pytest.raises(UsageError, match="not overwriting"):
+        run(["tidy"], pub, now=NOW)
+    assert names(folder) == ["2026-11-19 20-00 m1-f1.mp4"]
+
+
+def test_publish_go_files_the_posted_drops_and_keeps_the_new_one_on_top(pub, tmp_path,
+                                                                        capsys):
+    folder = tmp_path / "tiktok"
+    put(folder, "2026-11-19 20-00 m0-f1.mp4", "2026-11-19 20-00 m0-f1.txt")
+    make_ready("m1-f1")
+    assert run(["publish", "m1-f1", "--go"], pub, youtube=FakeYouTube(), now=NOW) == 0
+    assert names(folder) == ["2026-11-20 20-00 m1-f1.mp4", "2026-11-20 20-00 m1-f1.txt"]
+    assert names(folder / "gepostet" / "2026-11") == ["2026-11-19 20-00 m0-f1.mp4",
+                                                      "2026-11-19 20-00 m0-f1.txt"]
+    assert "filed 2026-11-19 20-00 m0-f1.mp4 -> gepostet/2026-11/" in capsys.readouterr().out
