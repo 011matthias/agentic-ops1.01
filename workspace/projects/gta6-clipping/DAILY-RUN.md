@@ -44,15 +44,20 @@ step 9 reaches the owner's phone. Answer in plain English.
    no Set-Location. A code or config change goes on its own `client/gta6-clipping/...`
    branch in that worktree, PR, merge on green.
 1. **Leftovers.** READY videos from an earlier day that were never posted (in
-   `engine/data/ready/`, no row in the `posts` table) join today's approval question.
-   Then `clipengine tidy`: drops whose slot passed 6 h ago move with their caption to
+   `engine/data/ready/`, no row in the `posts` table) are not offered any more: a
+   moment a day old is already a late copy on YouTube (owner 2026-12-07, see step 3).
+   They stay in `ready/`; nothing is deleted. Then `clipengine tidy`: drops whose slot passed 6 h ago move with their caption to
    `gepostet/YYYY-MM/` in the iCloud folder, so only upcoming posts stay on top
    (publish `--go` does it again). Run tidy and publish from the PowerShell tool: from
    the Bash tool an iCloud move reported success and did not land (2026-12-05).
 2. **Watch.** `clipengine watch`.
-3. **Fetch.** `clipengine fetch --days 2 --top 3 --min-views 800 --dry-run`. If it
-   plans fewer than 8 sections, lower `--min-views` to 300. Then run it without
-   `--dry-run`. Already fetched sections are skipped.
+3. **Fetch.** `clipengine fetch --days 1 --top 3 --min-views 800 --dry-run`. If it
+   plans fewer than 8 sections, lower `--min-views` to 300, then to 100. Then run it
+   without `--dry-run`. Already fetched sections are skipped. Same day only (owner
+   2026-12-07): 21 Shorts of the biggest streamers, posted 1-4 days after the moment,
+   got 17 YouTube views in total while the same files ran on TikTok. YouTube does not
+   test a late copy of footage bigger channels already posted, so the register now
+   holds mid-size GTA 6 streamers and nothing older than a day goes up.
 4. **Analyze.** `clipengine analyze` (`--extra gpu`).
 5. **Judge.** Per new package in `engine/data/review/{id}/`: a 4x2 contact sheet of its
    8 stills (ffmpeg concat demuxer, `scale=640:360,tile=4x2`; drawtext crashes, leave
