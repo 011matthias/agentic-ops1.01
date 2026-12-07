@@ -643,6 +643,7 @@ _Auto-updated by /comd_checkpoint. Most recent first within each section._
 ## meji-media
 | Date | Topic | Type | Link |
 |------|-------|------|------|
+| 2026-12-07 | Meji Instantly Wind-down | comms | [→](docs/2026-12-07%20-%20Meji%20Instantly%20Wind-down/Checkpoint.md) |
 | 2026-10-30 | Meji Weekly Summary Ed4 and Season Value | client-dev | [→](docs/2026-10-30%20-%20Meji%20Weekly%20Summary%20Ed4%20and%20Season%20Value/Checkpoint.md) |
 | 2026-10-29 | Meji Campaign Check-up and Block List | client-dev | [→](docs/2026-10-29%20-%20Meji%20Campaign%20Check-up%20and%20Block%20List/Checkpoint.md) |
 | 2026-11-09 | Ribit Proposal and Meji Mailbox Cost Answer | comms | [→](docs/2026-11-09%20-%20Ribit%20Proposal%20and%20Meji%20Mailbox%20Cost%20Answer/Checkpoint.md) |
