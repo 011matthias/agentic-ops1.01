@@ -67,5 +67,5 @@ aryssa614:
 cohhcarnage:
   facecam: [0, 340, 430, 372]      # freigestellt links mit Pilz-Deko, rosa Balken bei y 683-710
   cam_crop: [0, 420, 380, 225]     # Mütze bis Shirt, 1080:640
-  gameplay: [440, 0, 1170, 1080]   # rechts der Cam, ohne die Watch-Stream-Karte rechts (x 1620-1860)
-  calibrated: "2026-12-05, VOD 2949851855 bei 1:03:34; 1080p (1440p-Quellen vor dem Cap passen nicht)"
+  gameplay: [495, 0, 1115, 1080]   # rechts der Cam und ihres rosa Balkens (im Clip bis x 489, im VOD bis 426), ohne die Watch-Stream-Karte rechts (x 1620-1860)
+  calibrated: "2026-12-05, VOD 2949851855 bei 1:03:34; 2026-12-07 linker Rand nach Clip EsteemedSolidShallot (1440p, vom Renderer auf 1080p skaliert)"

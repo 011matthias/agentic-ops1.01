@@ -167,7 +167,9 @@ def filter_graph(edl: dict) -> str:
     cam = fit_crop(edl["layout"].get("cam_crop") or edl["layout"]["facecam"], W / CAM_H)
     plan = edl.get("follow") or follow.static(edl["layout"])
     move = f"sendcmd=f={FOLLOW_CMD}," if len(plan["x"]) > 1 else ""
-    return (f"[0:v]split=2[a][b];"
+    # profiles and the follow plan are in 1920x1080 px; a 1440p clip from before the
+    # download cap (#1823) is brought to that frame first (a no-op for a 1080p source)
+    return (f"[0:v]scale={follow.SRC_W}:{follow.SRC_H}:flags=lanczos,split=2[a][b];"
             f"[a]crop={cam[0]}:{cam[1]}:{cam[2]}:{cam[3]},scale={W}:{CAM_H}:flags=lanczos,"
             f"setsar=1[cam];"
             f"[b]{move}"

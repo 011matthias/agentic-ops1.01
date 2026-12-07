@@ -125,6 +125,8 @@ def test_the_band_is_filled_no_blurred_fill_behind_it(kept, monkeypatch):
     graph = cmd[cmd.index("-filter_complex") + 1]
     assert "sendcmd=f=follow.cmd,crop@follow=w=912:h=1080" in graph
     assert "scale=1080:1280" in graph and "[bg]" not in graph and "eq=brightness" not in graph
+    # the crops are in 1920x1080 px: a 1440p source is scaled to that frame before them
+    assert graph.startswith("[0:v]scale=1920:1080:flags=lanczos,split=2[a][b];")
     render.video_encoder.cache_clear()
 
 
