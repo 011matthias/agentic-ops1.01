@@ -4,7 +4,7 @@ workstream: enquiry-automation
 group: ""
 spec: a0, a1, a2, a3
 state: live
-updated: 2026-10-30
+updated: 2026-12-07
 ---
 
 # meji-media / enquiry-automation
@@ -38,6 +38,7 @@ gitignored `context/`.
 ## Open decisions / gates
 
 - **Engagement stopping (2026-10-30).** Gurmej, 30 Oct 10:28: "please stop all the work after this week". Nothing in his systems after this week without his say-so. Open at the stop: the paused November campaign in his Instantly account (172 waiting for touch 2, he has not been told of it), weekly summary edition 4 held for owner approval (page 2 still promises next-week work), and the A0-A3 enquiry pipeline keeps running on his Make org untouched.
+- **Wind-down (2026-11-08 to 11-19).** Gurmej cut his own costs: he downgraded Instantly to Growth ($47, 1,000-contact cap) on 11-13 and says he deleted the non-Banter mailboxes himself (Instantly still listed all 16 at the 11-13 read, so most likely in Google Workspace). The downgrade deleted nothing: 10,728 contacts remain, all exported 11-11 to `context/Meji-Instantly-contacts-export-2026-11-11.xlsx`. New uploads are blocked until he is under 1,000; only a near-total campaign delete gets him there, and he has not asked us to do it, so nothing was deleted. Our closing message (no charge, access handed back) is drafted and NOT sent. A0-A3 read 2026-12-07: all four active, no edits since 2026-10-12. Detail: comms-log 2026-11-10 and 11-13 entries.
 - Live edits to A0-A3 are invasive (real enquirers, peak season): owner per-action go + readiness check, every time.
 - The family rows written to the tracking sheet before 2026-09-10 stay as history; the A3 condition makes them inert. Removal is Jess's call, and her stated reason for the exclusion was to keep the sheet clean, so it is worth putting to her.
 - Excluding by enquiry type does not fully cover the 13 December date Jess originally named: enquiry 15592 is for that event but typed as office and was automated in August. Closing it needs either a hardcoded event id (the rot the deferred rebuild exists to remove) or the live events read.
