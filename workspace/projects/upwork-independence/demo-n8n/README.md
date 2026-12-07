@@ -6,6 +6,10 @@ n8n, never here.
 
 - **Live:** https://unpauseai-demo.fly.dev (Fly app `unpauseai-demo`, region
   `fra`, Fly account `matneumann07@gmail.com`)
+- **Parked 2026-12-07:** machine `7844042a066938` stopped with autostart
+  off, so the URL does not answer until it is started again:
+  `flyctl machine start 7844042a066938 -a unpauseai-demo` (a deploy also
+  restores autostart from `fly.toml`). Storage only while stopped.
 - **Machine:** shared-cpu-1x 1GB, always on (USD 7.73/mo) + 1GB encrypted
   volume `n8n_data` at `/home/node/.n8n` (USD 0.15/mo), prices read
   2026-11-30 from fly.io/docs/about/pricing
