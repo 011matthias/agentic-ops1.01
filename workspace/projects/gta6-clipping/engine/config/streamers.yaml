@@ -13,58 +13,15 @@
 #   priority    1 (zuerst) bis 5
 #   permission  unknown | yes | no  (Erlaubnis des Streamers; Regel folgt mit dem Posten-Plan)
 
+#
+# Owner 2026-12-07: keine Streamer mehr, deren Momente jeder Clip-Kanal binnen Stunden
+# postet (xQc, KaiCenat, IShowSpeed, caseoh_, ohnePixel, Lacy, Jerma985). Unsere
+# Kopien kamen 1-4 Tage später; YouTube zeigte 21 Shorts fast niemandem (17 Aufrufe
+# gesamt), dieselben Dateien liefen auf TikTok. Mittelgroße GTA-6-Streamer statt dessen.
+
 streamers:
-  - name: "ohnePixel"
-    twitch: ohnepixel
-    youtube: null
-    language: en
-    layout: null
-    priority: 3
-    permission: unknown
-  - name: "xQc"
-    twitch: xqc
-    youtube: null
-    language: en
-    layout: null
-    priority: 3
-    permission: unknown
-  - name: "Lacy"
-    twitch: lacy
-    youtube: null
-    language: en
-    layout: null
-    priority: 3
-    permission: unknown
-  - name: "IShowSpeed"
-    twitch: ishowspeed
-    youtube: null
-    language: en
-    layout: null
-    priority: 3
-    permission: unknown
-  - name: "KaiCenat"
-    twitch: kaicenat
-    youtube: null
-    language: en
-    layout: null
-    priority: 3
-    permission: unknown
   - name: "LIRIK"
     twitch: lirik
-    youtube: null
-    language: en
-    layout: null
-    priority: 3
-    permission: unknown
-  - name: "caseoh_"
-    twitch: caseoh_
-    youtube: null
-    language: en
-    layout: null
-    priority: 3
-    permission: unknown
-  - name: "Jerma985"
-    twitch: jerma985
     youtube: null
     language: en
     layout: null
@@ -93,6 +50,34 @@ streamers:
     permission: unknown
   - name: "Aryssa614"
     twitch: aryssa614
+    youtube: null
+    language: en
+    layout: null
+    priority: 3
+    permission: unknown
+  - name: "Stormfall33"
+    twitch: stormfall33
+    youtube: null
+    language: en
+    layout: null
+    priority: 3
+    permission: unknown
+  - name: "MissMikkaa"
+    twitch: missmikkaa
+    youtube: null
+    language: en
+    layout: null
+    priority: 3
+    permission: unknown
+  - name: "carmen"
+    twitch: carmen
+    youtube: null
+    language: en
+    layout: null
+    priority: 3
+    permission: unknown
+  - name: "Jill"
+    twitch: jill
     youtube: null
     language: en
     layout: null
