@@ -38,8 +38,8 @@ def vod_source(top, start, vod="v1"):
 class FakeYouTube:
     """Data API stand-in: uploads land in a store that videos() reads back."""
 
-    def __init__(self, channel=CHANNEL, keep_publish_at=True):
-        self.channel, self.keep = channel, keep_publish_at
+    def __init__(self, channel=CHANNEL, keep_publish_at=True, honor_unschedule=True):
+        self.channel, self.keep, self.honor = channel, keep_publish_at, honor_unschedule
         self.uploads: list[tuple[str, dict]] = []
         self.store: dict[str, dict] = {}
 
@@ -56,6 +56,10 @@ class FakeYouTube:
 
     def videos(self, ids):
         return [self.store[i] for i in ids if i in self.store]
+
+    def unschedule(self, rid):
+        if self.honor:
+            self.store[rid]["status"] = {"privacyStatus": "private"}
 
 
 @pytest.fixture
@@ -274,3 +278,57 @@ def test_publish_go_drops_into_unposted_and_never_into_gepostet(pub, tmp_path, c
     out = capsys.readouterr().out
     assert "dropped Unposted/2026-11/2026-11-20 20-00 m1-f1.mp4" in out
     assert "filed 2026-11-19 20-00 m0-f1.mp4 -> Unposted/2026-11/" in out
+
+
+# --- the owner's no (owner 2026-12-08: book unless the owner says no) ----------------
+
+def test_cancel_takes_a_booked_video_off_its_slot_and_frees_it(pub, tmp_path, capsys):
+    make_ready("m1-f1")
+    make_ready("m2-f1")
+    yt = FakeYouTube()
+    run(["publish", "m1-f1", "--go"], pub, youtube=yt, now=NOW)
+    drop = tmp_path / "tiktok" / "Unposted" / "2026-11"
+    assert run(["cancel", "m1-f1"], pub, youtube=yt) == 0  # dry run changes nothing
+    assert yt.store["yt1"]["status"]["publishAt"] == "2026-11-20T19:00:00Z"
+    assert len(names(drop)) == 2
+    capsys.readouterr()
+    assert run(["cancel", "m1-f1", "--go"], pub, youtube=yt) == 0
+    assert yt.store["yt1"]["status"] == {"privacyStatus": "private"}
+    assert names(drop) == []
+    assert pub.execute("SELECT COUNT(*) FROM posts").fetchone()[0] == 0
+    assert "m1-f1: private on YouTube with no slot (read back), TikTok drop removed " \
+           "(2 files), slot free" in capsys.readouterr().out
+    assert (config.data_dir() / "ready" / "m1-f1" / "m1-f1.mp4").exists()
+    assert run(["publish", "m2-f1"], pub, youtube=yt, now=NOW) == 0
+    assert "m2-f1: Fri 2026-11-20 20:00" in capsys.readouterr().out  # the slot is free
+
+
+def test_cancel_refuses_a_video_that_is_not_booked(pub):
+    make_ready("m1-f1")
+    with pytest.raises(UsageError, match="m1-f1 is not booked on YouTube"):
+        run(["cancel", "m1-f1", "--go"], pub, youtube=FakeYouTube())
+
+
+def test_cancel_changes_nothing_else_when_youtube_still_has_the_slot(pub, tmp_path):
+    make_ready("m1-f1")
+    yt = FakeYouTube(honor_unschedule=False)
+    run(["publish", "m1-f1", "--go"], pub, youtube=yt, now=NOW)
+    with pytest.raises(UsageError, match="expected private with no slot"):
+        run(["cancel", "m1-f1", "--go"], pub, youtube=yt)
+    assert len(names(tmp_path / "tiktok" / "Unposted" / "2026-11")) == 2
+    assert pub.execute("SELECT COUNT(*) FROM posts").fetchone()[0] == 2
+
+
+def test_cancel_leaves_a_drop_the_owner_already_moved_alone(pub, tmp_path, capsys):
+    make_ready("m1-f1")
+    yt = FakeYouTube()
+    run(["publish", "m1-f1", "--go"], pub, youtube=yt, now=NOW)
+    folder = tmp_path / "tiktok"
+    posted = folder / "gepostet" / "2026-11"
+    posted.mkdir(parents=True)
+    for f in (folder / "Unposted" / "2026-11").iterdir():
+        f.rename(posted / f.name)
+    capsys.readouterr()
+    assert run(["cancel", "m1-f1", "--go"], pub, youtube=yt) == 0
+    assert len(names(posted)) == 2
+    assert "already on TikTok? take it down there" in capsys.readouterr().out

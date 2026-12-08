@@ -339,6 +339,28 @@ def cmd_tidy(args, con) -> int:
     return 0
 
 
+def cmd_cancel(args, con, *, youtube=None) -> int:
+    from . import publish as pub
+
+    try:
+        channel = config.env_value("YOUTUBE_CHANNEL_ID") or ""
+        if args.go and youtube is None:
+            token = config.youtube_token()
+            if not token or not token.exists():
+                raise UsageError("no YouTube token: run engine/data/publish/yt_consent.py")
+            youtube = pub.GoogleYouTube(token)
+        tiktok = Path(args.tiktok_dir) if args.tiktok_dir else config.tiktok_dir()
+        lines = pub.cancel(con, args.videos, youtube=youtube, channel=channel,
+                           tiktok_dir=tiktok, go=args.go)
+    except (pub.PublishError, OSError) as exc:
+        raise UsageError(str(exc)) from exc
+    for line in lines:
+        print(line)
+    if not args.go:
+        print("dry run: add --go to take them off their slots")
+    return 0
+
+
 def cmd_reject(args, con) -> int:
     for raw in args.logins:
         login = raw.lower()
@@ -437,13 +459,20 @@ def build_parser() -> argparse.ArgumentParser:
                                      "gepostet/ is the owner's, never touched")
     td.add_argument("--tiktok-dir", help="default: ~/iCloudDrive/GTA6 TikTok")
     td.add_argument("--dry-run", action="store_true", help="list, move nothing")
+
+    cn = sub.add_parser("cancel", help="the owner's no: a booked video goes private on "
+                                       "YouTube with no slot, its TikTok drop goes, the "
+                                       "slot is free")
+    cn.add_argument("videos", nargs="+", help="ready ids, e.g. m138-f1")
+    cn.add_argument("--tiktok-dir", help="default: ~/iCloudDrive/GTA6 TikTok")
+    cn.add_argument("--go", action="store_true", help="do it (default: dry run)")
     return p
 
 
 COMMANDS = {"watch": cmd_watch, "list": cmd_list, "suggest": cmd_suggest,
             "approve": cmd_approve, "reject": cmd_reject, "fetch": cmd_fetch,
             "analyze": cmd_analyze, "judge": cmd_judge, "render": cmd_render,
-            "publish": cmd_publish, "tidy": cmd_tidy}
+            "publish": cmd_publish, "tidy": cmd_tidy, "cancel": cmd_cancel}
 
 
 def main(argv: list[str] | None = None) -> int:

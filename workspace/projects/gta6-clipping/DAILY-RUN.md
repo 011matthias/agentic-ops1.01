@@ -7,13 +7,16 @@ machine-local launcher `~/.local/bin/gta6-daily.ps1`, which reads this file from
 The run uses no MCP server: the launcher passes `--settings` with every `.mcp.json`
 server disabled, because an unapproved server there stops the minimized session at
 an approval screen nobody sees. A task start missed while the PC sleeps runs a few
-minutes after it wakes. Remote Control lists the session in the Claude app, so the approval question in
-step 9 reaches the owner's phone. Answer in plain English.
+minutes after it wakes. Remote Control lists the session in the Claude app, so the
+previews and the closing message reach the owner's phone, and his "no" reaches the
+session. Answer in plain English.
 
 ## Standing owner rules
 
-- Post only what the owner approved in this session, per video, after the 720p
-  previews went out with SendUserFile. Never `publish --go` without that answer.
+- Book unless the owner says no (owner 2026-12-08, replacing the per-video yes): send
+  the 720p previews with SendUserFile, then book every video that passed step 8 right
+  away. YouTube keeps it private until its slot, so a "no" before the slot keeps it off
+  the channel. Do not wait for a yes; never book again a video the owner said no to.
 - English clips. The title names the streamer as in the register; the hook names
   GTA6. About one minute, never over 60 s.
 - Gameplay fills the lower band, the main object stays fully visible, no blur.
@@ -77,19 +80,24 @@ step 9 reaches the owner's phone. Answer in plain English.
    gameplay band, hook in the first 3 s, a clean ending. 720p preview
    (`scale=720:1280`, `h264_nvenc -b:v 4M`) into the session scratchpad; open each
    with Start-Process and send all with SendUserFile (`status: proactive`).
-9. **Ask.** AskUserQuestion, multiSelect, one option per video: slot and short title as
-   the label, one line on what happens plus any visible flaw as the description.
-10. **Publish.** `clipengine publish ID ...` (`--extra publish`) as a dry run, then
-    with `--go` for the approved ids only. Confirm every read-back line (YouTube private
-    with publishAt, file and caption in the iCloud folder). If YouTube answers
-    `invalid_grant`, the token is gone: start `engine/data/publish/yt_consent.py`
-    (argument: the project's `context/` folder) hidden with `PYTHONUNBUFFERED=1`, give
-    the owner the link from its log (it only completes on this PC; from the phone, the
-    owner pastes back the final localhost address and you request it locally), wait for
-    "token saved", then publish again.
-11. **Close.** One short reply: what is booked (slot, title), what was rejected in one
-    line, and, when fewer than three keepers came in, the top of
-    `clipengine suggest --since 72h` as a register suggestion for the owner.
+9. **Publish.** No question: `clipengine publish ID ...` (`--extra publish`) as a dry
+   run, then with `--go` for every video that passed step 8, best first. Confirm every
+   read-back line (YouTube private with publishAt, file and caption in
+   `Unposted/YYYY-MM/` of the iCloud folder). If YouTube answers `invalid_grant`, the
+   token is gone: start `engine/data/publish/yt_consent.py` (argument: the project's
+   `context/` folder) hidden with `PYTHONUNBUFFERED=1`, give the owner the link from its
+   log (it only completes on this PC; from the phone, the owner pastes back the final
+   localhost address and you request it locally), wait for "token saved", then publish
+   again.
+10. **Close.** One short reply: what is booked (slot, short title, any visible flaw),
+    that a "no" with the slot or title takes one off until its slot, what was rejected
+    in one line, and, when fewer than three keepers came in, the top of
+    `clipengine suggest --since 72h` as a register suggestion for the owner. Then stay
+    open.
+11. **On a no.** `clipengine cancel ID` (`--extra publish`) as a dry run, then with
+    `--go`: the video goes private on YouTube with no slot (read back), its drop leaves
+    the iCloud folder, the slot is free. A slot freed this way stays empty. Reply in one
+    line. A no after the slot works the same and hides the video.
 
 Clean up after yourself: previews and contact sheets stay in the scratchpad, nothing
 new in tracked files except a deliberate PR.

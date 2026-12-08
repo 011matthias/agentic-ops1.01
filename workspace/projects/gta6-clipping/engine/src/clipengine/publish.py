@@ -37,6 +37,7 @@ class YouTube(Protocol):
     def channel_id(self) -> str: ...
     def upload(self, video: Path, body: dict) -> str: ...
     def videos(self, ids: list[str]) -> list[dict]: ...
+    def unschedule(self, video_id: str) -> None: ...
 
 
 @dataclass
@@ -287,6 +288,57 @@ def publish(con: sqlite3.Connection, plans: list[Plan], *, youtube: YouTube, cha
     return problems
 
 
+def cancel(con: sqlite3.Connection, videos: list[str], *, youtube: YouTube | None,
+           channel: str, tiktok_dir: Path, go: bool) -> list[str]:
+    """The owner's "no" (2026-12-08: book unless the owner says no) takes videos back off
+    their slots.
+
+    YouTube: the upload stays on the channel, private with no publishAt, read back before
+    anything else changes. TikTok: the drop and its caption leave the folder (the file in
+    ready/ stays). Then the posts rows go, so the slot is free again. A drop the owner
+    already moved to gepostet/ is left alone and reported.
+    """
+    booked: dict[str, dict[str, str]] = {}
+    for video in videos:
+        rows = dict(con.execute("SELECT platform, remote_id FROM posts WHERE video = ?",
+                                (video,)).fetchall())
+        if not rows.get("youtube"):
+            raise PublishError(f"{video} is not booked on YouTube")
+        booked[video] = rows
+    if not go:
+        return [f"{v}: would go private on YouTube with no slot, its TikTok drop removed, "
+                f"its slot freed" for v in booked]
+    assert youtube is not None
+    mine = youtube.channel_id()
+    if mine != channel:
+        raise PublishError(f"the YouTube token is for {mine}, not the configured channel")
+    lines = []
+    for video, rows in booked.items():
+        remote = rows["youtube"]
+        youtube.unschedule(remote)
+        back = {v["id"]: v for v in youtube.videos([remote])}.get(remote) or {}
+        st = back.get("status", {})
+        if st.get("privacyStatus") != "private" or st.get("publishAt"):
+            raise PublishError(f"{video}: read back {st.get('privacyStatus')} / "
+                               f"{st.get('publishAt')}, expected private with no slot; "
+                               f"its drop and booking are unchanged")
+        line = f"{video}: private on YouTube with no slot (read back)"
+        stem = Path(rows["tiktok"]).stem if rows.get("tiktok") else None
+        if stem:
+            drops = [f for f in [*tiktok_dir.glob(f"{UNPOSTED}/*/{stem}.*"),
+                                 *tiktok_dir.glob(f"{stem}.*")]
+                     if f.is_file() and f.suffix in (".mp4", ".txt")]
+            for f in drops:
+                f.unlink()
+            line += (f", TikTok drop removed ({len(drops)} files)" if drops else
+                     ", TikTok drop no longer in Unposted/: already on TikTok? "
+                     "take it down there")
+        with con:
+            con.execute("DELETE FROM posts WHERE video = ?", (video,))
+        lines.append(line + ", slot free")
+    return lines
+
+
 class GoogleYouTube:
     """The YouTube Data API with the owner's OAuth token (youtube.upload scope)."""
 
@@ -295,7 +347,8 @@ class GoogleYouTube:
         from googleapiclient.discovery import build
 
         creds = Credentials.from_authorized_user_file(str(token))
-        if "https://www.googleapis.com/auth/youtube.upload" not in (creds.scopes or []):
+        self.scopes = list(creds.scopes or [])
+        if "https://www.googleapis.com/auth/youtube.upload" not in self.scopes:
             raise PublishError(f"{token.name} lacks the youtube.upload scope")
         self.api = build("youtube", "v3", credentials=creds)
 
@@ -319,6 +372,14 @@ class GoogleYouTube:
             return []
         return self.api.videos().list(part="snippet,status",
                                       id=",".join(ids)).execute().get("items", [])
+
+    def unschedule(self, video_id: str) -> None:
+        """Private with no publishAt: an update replaces the whole status part."""
+        if "https://www.googleapis.com/auth/youtube.force-ssl" not in self.scopes:
+            raise PublishError("the token lacks youtube.force-ssl: run yt_consent.py")
+        self.api.videos().update(part="status", body={"id": video_id, "status": {
+            "privacyStatus": "private", "selfDeclaredMadeForKids": False,
+            "embeddable": True}}).execute()
 
 
 def now_utc() -> datetime:
