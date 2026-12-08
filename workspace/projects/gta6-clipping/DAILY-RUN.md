@@ -46,9 +46,11 @@ step 9 reaches the owner's phone. Answer in plain English.
 1. **Leftovers.** READY videos from an earlier day that were never posted (in
    `engine/data/ready/`, no row in the `posts` table) are not offered any more: a
    moment a day old is already a late copy on YouTube (owner 2026-12-07, see step 3).
-   They stay in `ready/`; nothing is deleted. Then `clipengine tidy`: drops whose slot passed 6 h ago move with their caption to
-   `gepostet/YYYY-MM/` in the iCloud folder, so only upcoming posts stay on top
-   (publish `--go` does it again). Run tidy and publish from the PowerShell tool: from
+   They stay in `ready/`; nothing is deleted. Then `clipengine tidy`: a drop left on
+   top of the iCloud folder moves with its caption to `Unposted/YYYY-MM/`, where
+   publish `--go` puts every new drop. The owner moves a drop to `gepostet/` himself
+   once it is up on both platforms (owner 2026-12-08); never move anything into
+   `gepostet/` and never touch it. Run tidy and publish from the PowerShell tool: from
    the Bash tool an iCloud move reported success and did not land (2026-12-05).
 2. **Watch.** `clipengine watch`.
 3. **Fetch.** `clipengine fetch --days 1 --top 3 --min-views 800 --dry-run`. If it

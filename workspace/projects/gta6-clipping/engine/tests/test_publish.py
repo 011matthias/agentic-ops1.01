@@ -88,7 +88,7 @@ def test_go_schedules_youtube_and_drops_the_same_slot_into_the_tiktok_folder(pub
     assert body["status"]["publishAt"] == "2026-11-20T19:00:00Z"
     text = "KaiCenat runs from the cops in GTA 6\n\n#gta6 #kaicenat #gta6fails #gta6clips"
     assert body["snippet"]["description"] == text  # owner 2026-11-19: no Twitch link
-    drop = tmp_path / "tiktok"
+    drop = tmp_path / "tiktok" / "Unposted" / "2026-11"  # owner 2026-12-08
     assert (drop / "2026-11-20 20-00 m1-f1.mp4").stat().st_size == 64
     assert text in (drop / "2026-11-20 20-00 m1-f1.txt").read_text(encoding="utf-8")
     rows = pub.execute("SELECT platform, remote_id, slot_utc FROM posts ORDER BY id").fetchall()
@@ -200,7 +200,9 @@ def test_a_read_back_without_the_slot_fails_the_run(pub, capsys):
     assert "expected private / 2026-11-20T19:00:00Z" in capsys.readouterr().out
 
 
-# --- filing posted drops (owner 2026-12-05) -----------------------------------------
+# --- the Unposted folder (owner 2026-12-08) -----------------------------------------
+# New drops go to Unposted/YYYY-MM/; the owner moves them to gepostet/ by hand once they
+# are up on both platforms. tidy only files drops left on top (the old place).
 
 def put(folder, *names):
     folder.mkdir(parents=True, exist_ok=True)
@@ -212,41 +214,63 @@ def names(folder):
     return sorted(p.name for p in folder.iterdir() if p.is_file())
 
 
-def test_tidy_files_drops_six_hours_past_their_slot_by_month(pub, tmp_path, capsys):
+def test_the_drop_lands_in_unposted_under_its_german_month(tmp_path):
+    from clipengine import publish
+
+    src = tmp_path / "m1-f1.mp4"
+    src.write_bytes(b"\0" * 8)
+    slot = datetime(2026, 12, 1, 0, 0, tzinfo=publish.TZ)  # still 2026-11-30 in UTC
+    plan = publish.Plan("m1-f1", src, slot, "t", "d", [])
+    target = publish.drop_tiktok(plan, tmp_path / "tiktok")
+    folder = tmp_path / "tiktok" / "Unposted" / "2026-12"
+    assert target == folder / "2026-12-01 00-00 m1-f1.mp4"
+    assert names(folder) == ["2026-12-01 00-00 m1-f1.mp4", "2026-12-01 00-00 m1-f1.txt"]
+
+
+def test_tidy_files_top_level_drops_by_month_whatever_their_slot(pub, tmp_path, capsys):
     folder = tmp_path / "tiktok"
     put(folder, "2026-10-31 20-00 m1-f1.mp4", "2026-10-31 20-00 m1-f1.txt",
-        "2026-11-20 02-00 m2-f1.mp4",   # 01:00Z, 14 h before NOW
-        "2026-11-20 12-00 m4-f1.mp4",   # 11:00Z, 4 h before NOW: inside the grace
-        "2026-11-20 20-00 m3-f1.mp4",   # tonight
+        "2026-11-20 20-00 m3-f1.mp4",   # tonight: unposted too
         "m5-f1.mp4", "notes.txt")       # not drop names: the owner's own files stay
-    assert run(["tidy"], pub, now=NOW) == 0
-    posted = folder / "gepostet"
-    assert names(posted / "2026-10") == ["2026-10-31 20-00 m1-f1.mp4",
-                                         "2026-10-31 20-00 m1-f1.txt"]
-    assert names(posted / "2026-11") == ["2026-11-20 02-00 m2-f1.mp4"]
-    assert names(folder) == ["2026-11-20 12-00 m4-f1.mp4", "2026-11-20 20-00 m3-f1.mp4",
-                             "m5-f1.mp4", "notes.txt"]
-    assert "3 file(s) filed under gepostet/" in capsys.readouterr().out
+    assert run(["tidy"], pub) == 0
+    unposted = folder / "Unposted"
+    assert names(unposted / "2026-10") == ["2026-10-31 20-00 m1-f1.mp4",
+                                           "2026-10-31 20-00 m1-f1.txt"]
+    assert names(unposted / "2026-11") == ["2026-11-20 20-00 m3-f1.mp4"]
+    assert names(folder) == ["m5-f1.mp4", "notes.txt"]
+    assert "3 file(s) filed under Unposted/" in capsys.readouterr().out
+
+
+def test_tidy_leaves_what_the_owner_sorted_alone(pub, tmp_path):
+    folder = tmp_path / "tiktok"
+    put(folder / "gepostet" / "2026-11", "2026-11-19 20-00 m1-f1.mp4")
+    put(folder / "Unposted" / "2026-11", "2026-11-23 00-00 m2-f1.mp4")
+    assert run(["tidy"], pub) == 0
+    assert names(folder / "gepostet" / "2026-11") == ["2026-11-19 20-00 m1-f1.mp4"]
+    assert names(folder / "Unposted" / "2026-11") == ["2026-11-23 00-00 m2-f1.mp4"]
 
 
 def test_tidy_dry_run_moves_nothing_and_never_overwrites(pub, tmp_path):
     folder = tmp_path / "tiktok"
     put(folder, "2026-11-19 20-00 m1-f1.mp4")
-    assert run(["tidy", "--dry-run"], pub, now=NOW) == 0
+    assert run(["tidy", "--dry-run"], pub) == 0
     assert names(folder) == ["2026-11-19 20-00 m1-f1.mp4"]
-    put(folder / "gepostet" / "2026-11", "2026-11-19 20-00 m1-f1.mp4")
+    put(folder / "Unposted" / "2026-11", "2026-11-19 20-00 m1-f1.mp4")
     with pytest.raises(UsageError, match="not overwriting"):
-        run(["tidy"], pub, now=NOW)
+        run(["tidy"], pub)
     assert names(folder) == ["2026-11-19 20-00 m1-f1.mp4"]
 
 
-def test_publish_go_files_the_posted_drops_and_keeps_the_new_one_on_top(pub, tmp_path,
-                                                                        capsys):
+def test_publish_go_drops_into_unposted_and_never_into_gepostet(pub, tmp_path, capsys):
     folder = tmp_path / "tiktok"
-    put(folder, "2026-11-19 20-00 m0-f1.mp4", "2026-11-19 20-00 m0-f1.txt")
+    put(folder, "2026-11-19 20-00 m0-f1.mp4", "2026-11-19 20-00 m0-f1.txt")  # old top drop
     make_ready("m1-f1")
     assert run(["publish", "m1-f1", "--go"], pub, youtube=FakeYouTube(), now=NOW) == 0
-    assert names(folder) == ["2026-11-20 20-00 m1-f1.mp4", "2026-11-20 20-00 m1-f1.txt"]
-    assert names(folder / "gepostet" / "2026-11") == ["2026-11-19 20-00 m0-f1.mp4",
-                                                      "2026-11-19 20-00 m0-f1.txt"]
-    assert "filed 2026-11-19 20-00 m0-f1.mp4 -> gepostet/2026-11/" in capsys.readouterr().out
+    assert names(folder) == []
+    assert names(folder / "Unposted" / "2026-11") == [
+        "2026-11-19 20-00 m0-f1.mp4", "2026-11-19 20-00 m0-f1.txt",
+        "2026-11-20 20-00 m1-f1.mp4", "2026-11-20 20-00 m1-f1.txt"]
+    assert not (folder / "gepostet").exists()
+    out = capsys.readouterr().out
+    assert "dropped Unposted/2026-11/2026-11-20 20-00 m1-f1.mp4" in out
+    assert "filed 2026-11-19 20-00 m0-f1.mp4 -> Unposted/2026-11/" in out

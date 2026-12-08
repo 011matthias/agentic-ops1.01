@@ -291,7 +291,8 @@ def cmd_publish(args, con, *, youtube=None, now: datetime | None = None) -> int:
         for p in plans:
             print(f"{p.video}: {p.slot:%a %Y-%m-%d %H:%M} German time ({p.slot_utc}) "
                   f"| {p.title}")
-            print(f"  YouTube private until the slot; TikTok folder: {p.tiktok_name}.mp4")
+            print(f"  YouTube private until the slot; TikTok folder: "
+                  f"{p.tiktok_folder}/{p.tiktok_name}.mp4")
         if not args.go:
             print("dry run: add --go to upload and drop")
             return 0
@@ -308,11 +309,12 @@ def cmd_publish(args, con, *, youtube=None, now: datetime | None = None) -> int:
     except pub.PublishError as exc:
         raise UsageError(str(exc)) from exc
     for p in plans:
-        print(f"  scheduled {p.video} for {p.slot:%Y-%m-%d %H:%M}, dropped {p.tiktok_name}.mp4")
+        print(f"  scheduled {p.video} for {p.slot:%Y-%m-%d %H:%M}, dropped "
+              f"{p.tiktok_folder}/{p.tiktok_name}.mp4")
     for problem in problems:
         print(f"  ! {problem}")
     try:  # the uploads stand; a filing problem is only reported
-        report_tidy(tiktok, pub.tidy_tiktok(tiktok, now))
+        report_tidy(tiktok, pub.tidy_tiktok(tiktok))
     except (pub.PublishError, OSError) as exc:
         print(f"  ! tidy: {exc}")
     return 1 if problems else 0
@@ -323,17 +325,17 @@ def report_tidy(tiktok: Path, moves) -> None:
         print(f"  filed {src.name} -> {dst.parent.relative_to(tiktok).as_posix()}/")
 
 
-def cmd_tidy(args, con, *, now: datetime | None = None) -> int:
+def cmd_tidy(args, con) -> int:
     from . import publish as pub
 
     tiktok = Path(args.tiktok_dir) if args.tiktok_dir else config.tiktok_dir()
     try:
-        moves = pub.tidy_tiktok(tiktok, now or pub.now_utc(), go=not args.dry_run)
+        moves = pub.tidy_tiktok(tiktok, go=not args.dry_run)
     except (pub.PublishError, OSError) as exc:
         raise UsageError(f"tidy: {exc}") from exc
     report_tidy(tiktok, moves)
     print(f"{len(moves)} file(s) {'to file (dry run)' if args.dry_run else 'filed'} "
-          f"under {pub.POSTED}/")
+          f"under {pub.UNPOSTED}/")
     return 0
 
 
@@ -430,8 +432,9 @@ def build_parser() -> argparse.ArgumentParser:
     pb.add_argument("--tiktok-dir", help="default: ~/iCloudDrive/GTA6 TikTok")
     pb.add_argument("--go", action="store_true", help="upload and drop (default: dry run)")
 
-    td = sub.add_parser("tidy", help="file TikTok drops whose slot passed 6 h ago under "
-                                     "gepostet/YYYY-MM/ (publish --go does this too)")
+    td = sub.add_parser("tidy", help="file TikTok drops left on top of the folder under "
+                                     "Unposted/YYYY-MM/ (publish --go does this too); "
+                                     "gepostet/ is the owner's, never touched")
     td.add_argument("--tiktok-dir", help="default: ~/iCloudDrive/GTA6 TikTok")
     td.add_argument("--dry-run", action="store_true", help="list, move nothing")
     return p
