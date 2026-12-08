@@ -56,6 +56,11 @@ class Plan:
     def tiktok_name(self) -> str:
         return f"{self.slot:%Y-%m-%d %H-%M} {self.video}"
 
+    @property
+    def tiktok_folder(self) -> str:
+        """Where the drop lands, relative to the TikTok folder."""
+        return f"{UNPOSTED}/{self.slot:%Y-%m}"
+
 
 def texts(edl: dict) -> tuple[str, str, list[str]]:
     """Title, description and tags; the description is also the TikTok caption."""
@@ -204,28 +209,31 @@ def body(p: Plan) -> dict:
     }
 
 
+# Owner 2026-12-08: drops land in Unposted/YYYY-MM/; the owner moves each one to
+# gepostet/ by hand once it is up on both platforms. The engine never touches gepostet/.
+UNPOSTED = "Unposted"
+DROP_NAME = re.compile(r"^(\d{4}-\d{2})-\d{2} \d{2}-\d{2} .+\.(?:mp4|txt)$")
+
+
 def drop_tiktok(p: Plan, dest: Path) -> Path:
     """The same file plus a copy-ready caption, named so the owner sees when to post."""
-    dest.mkdir(parents=True, exist_ok=True)
-    target = dest / f"{p.tiktok_name}.mp4"
+    folder = dest / p.tiktok_folder
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / f"{p.tiktok_name}.mp4"
     shutil.copyfile(p.file, target)
     text = f"TITEL\n{p.title}\n\nBESCHREIBUNG\n{p.description}\n"
-    (dest / f"{p.tiktok_name}.txt").write_text(text, encoding="utf-8", newline="\r\n")
+    (folder / f"{p.tiktok_name}.txt").write_text(text, encoding="utf-8", newline="\r\n")
     if target.stat().st_size != p.file.stat().st_size:
         raise PublishError(f"{target.name}: copy size differs from {p.file.name}")
     return target
 
 
-POSTED = "gepostet"  # the owner's own subfolder of the TikTok folder (2026-12-05)
-GRACE = timedelta(hours=6)  # the owner posts at the slot time; filing waits a while
-DROP_NAME = re.compile(r"^(\d{4}-\d{2})-(\d{2}) (\d{2})-(\d{2}) .+\.(?:mp4|txt)$")
+def tidy_tiktok(dest: Path, *, go: bool = True) -> list[tuple[Path, Path]]:
+    """File drops left on top of the TikTok folder under Unposted/YYYY-MM/.
 
-
-def tidy_tiktok(dest: Path, now: datetime, *, go: bool = True) -> list[tuple[Path, Path]]:
-    """File every drop whose slot passed GRACE ago under gepostet/YYYY-MM/ (owner 2026-12-05).
-
-    Only names drop_tiktok writes ("YYYY-MM-DD HH-MM id.mp4|txt") move; anything else
-    the owner keeps in the folder stays put, and nothing is ever overwritten.
+    Only names drop_tiktok writes ("YYYY-MM-DD HH-MM id.mp4|txt") move, only from the
+    top level; subfolders (Unposted/, gepostet/) and the owner's other files stay put,
+    and nothing is ever overwritten.
     """
     moves: list[tuple[Path, Path]] = []
     if not dest.is_dir():
@@ -234,12 +242,9 @@ def tidy_tiktok(dest: Path, now: datetime, *, go: bool = True) -> list[tuple[Pat
         m = DROP_NAME.match(f.name)
         if not m or not f.is_file():
             continue
-        slot = datetime.strptime(f"{m[1]}-{m[2]} {m[3]}:{m[4]}", "%Y-%m-%d %H:%M")
-        if slot.replace(tzinfo=TZ) + GRACE > now:
-            continue
-        target = dest / POSTED / m[1] / f.name
+        target = dest / UNPOSTED / m[1] / f.name
         if target.exists():
-            raise PublishError(f"{POSTED}/{m[1]}/{f.name} already exists; not overwriting")
+            raise PublishError(f"{UNPOSTED}/{m[1]}/{f.name} already exists; not overwriting")
         moves.append((f, target))
         if go:
             target.parent.mkdir(parents=True, exist_ok=True)
