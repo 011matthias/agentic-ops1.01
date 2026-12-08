@@ -58,7 +58,10 @@ States: not-started · in-progress · blocked · done · live · paused
   approval once p1.2 to p1.7 stand and three hand-started runs pass without
   intervention; posting after approval comes with p2; posting without
   approval only after 30 consecutive videos approved unchanged and no
-  copyright claim.
+  copyright claim. Changed 2026-12-08 (owner, at 21 videos): book unless the
+  owner says no. The run books what passes its checks right after the previews
+  go out; YouTube stays private until the slot and `clipengine cancel` takes a
+  video back off (private, no slot, drop removed, slot free).
 
 ## Pointers
 
