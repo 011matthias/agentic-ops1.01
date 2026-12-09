@@ -69,3 +69,15 @@ cohhcarnage:
   cam_crop: [0, 420, 380, 225]     # Mütze bis Shirt, 1080:640
   gameplay: [440, 0, 1170, 1080]   # rechts der Cam, ohne die Watch-Stream-Karte rechts (x 1620-1860)
   calibrated: "2026-12-05, VOD 2949851855 bei 1:03:34; 1080p (1440p-Quellen vor dem Cap passen nicht)"
+
+missmikkaa:
+  facecam: [1400, 500, 520, 580]   # freigestellt unten rechts mit Mikro, Name-Tag unten rechts
+  cam_crop: [1440, 510, 480, 284]  # Kopf mit Headset bis Schultern, 1080:640
+  gameplay: [0, 0, 1400, 1080]     # links der Cam, ohne Bits/Subs-Ringe oben rechts (x 1505-1725)
+  calibrated: "2026-12-09, VOD 2952894132 bei 5:32:26"
+
+carmen:
+  facecam: [8, 5, 374, 461]        # gerahmte Hochkant-Cam oben links, Chat darunter (y 470-650)
+  cam_crop: [8, 100, 374, 222]     # Haare bis Kinn, 1080:640
+  gameplay: [400, 0, 1520, 1080]   # rechts von Cam und Chat; lange Chatzeilen reichen bis x ~1000
+  calibrated: "2026-12-09, VOD 2953154978 bei 0:18:34"
