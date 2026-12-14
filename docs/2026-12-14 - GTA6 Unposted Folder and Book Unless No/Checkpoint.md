@@ -60,14 +60,13 @@ YouTube Shorts were getting no views, so the register moved to mid-size streamer
 ---
 
 ## Current Status
-Bookings in the `posts` table since the switch (read 14.12. 12:25, before that day's 13:00 run): the 09.12. run booked 3 without a question (m149, m156, m153), then only m160 (11.12. 20:00) and m167 (12.12. 20:00). The 10.12. evening slots and every 00:00/02:00 slot after 10.12. stayed empty, and nothing is booked from 13.12. on. The status file (`updated: 2026-12-09`) has no entries for the 10.12.-13.12. runs. `clipengine cancel --go` has never run against real YouTube; the first real "no" is its live test, and the read-back stops it before the drop or the booking changes. No infrastructure.yaml or comms log for this project.
+Bookings in the `posts` table since the switch (read 14.12. 12:25, before that day's 13:00 run): the 09.12. run booked 3 without a question (m149, m156, m153), then only m160 (11.12. 20:00) and m167 (12.12. 20:00). The 10.12. evening slots and every 00:00/02:00 slot after 10.12. stayed empty, and nothing is booked from 13.12. on. A sibling session's status update (`updated: 2026-12-14`) explains 13.12.: one section at `--min-views 100`, rejected, because NickEh30's GTA clips point at VODs days old and the day's other VODs were not GTA. 10.12. has no entry. `clipengine cancel --go` has never run against real YouTube; the first real "no" is its live test, and the read-back stops it before the drop or the booking changes. No infrastructure.yaml or comms log for this project.
 
 ---
 
 ## Next Steps
-1. Find out why the runs since 10.12. booked one clip or none (run transcripts, `clipengine suggest --since 72h`); fewer than three keepers a day means the register needs more mid-size streamers.
+1. Supply: one keeper or none a day since 10.12. (13.12.: one same-day GTA section in the whole register). The 13.12. session put Samwitch and Alyska to the owner as register additions; on a yes, `clipengine approve samwitch alyska` and layouts at first render (that session's context YAML carries this).
 2. Around 16.12., compare YouTube views of the same-day Shorts (m149 onward) against the 17-views baseline of the 21 late Shorts.
-3. Bring `status/p1-clip-pipeline.md` current for 10.12.-13.12.
 
 ---
 
@@ -78,7 +77,6 @@ Bookings in the `posts` table since the switch (read 14.12. 12:25, before that d
 - `workspace/projects/gta6-clipping/status/p1-clip-pipeline.md`
 
 ### Open Questions
-- Is the low keeper count since 10.12. a fetch problem (too few sections at `--min-views 100`) or a judging problem (rejects)?
 - The `GTA6DailyRun` task's last result is 267014 (0x41306, task terminated) for the 13.12. 13:00 start. Did that run end early?
 
 ### Working Notes
@@ -102,7 +100,7 @@ Bookings in the `posts` table since the switch (read 14.12. 12:25, before that d
 - The owner's question "why can't you run automatically" was answered with data: a read-only count (21 videos) and the 08.12. timeline turned an open offer into a two-option decision, and the chosen option shipped the same evening.
 
 ### Suggestions
-- Write each daily run's outcome into the status file as its last step (one line: sections, kept, booked). The 10.12.-13.12. gap is visible only from the `posts` table today.
+- Make "status line for this run" an explicit DAILY-RUN.md step (sections, kept, booked). The 09.12., 11.12./12.12. and 13.12. runs wrote theirs; 10.12. left none.
 
 ### System Health
 - stop-b1-gate blocked three open offers in this session; each was redone as a done step or a decision. Containment works, but the first draft still defaults to an offer.
