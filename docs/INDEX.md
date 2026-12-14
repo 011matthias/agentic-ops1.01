@@ -814,6 +814,7 @@ _Auto-updated by /comd_checkpoint. Most recent first within each section._
 ## gta6-clipping
 | Date | Topic | Type | Link |
 |------|-------|------|------|
+| 2026-12-14 | GTA6 Unposted Folder and Book Unless No | client-dev | [→](docs/2026-12-14%20-%20GTA6%20Unposted%20Folder%20and%20Book%20Unless%20No/Checkpoint.md) |
 | 2026-12-14 | GTA6 Daily Run 2026-12-13 | client-dev | [→](docs/2026-12-14%20-%20GTA6%20Daily%20Run%202026-12-13/Checkpoint.md) |
 | 2026-12-03 | GTA6 Daily Run Restart | client-dev | [→](docs/2026-12-03%20-%20GTA6%20Daily%20Run%20Restart/Checkpoint.md) |
 | 2026-11-25 | GTA6 Kai Refill Reach Swap | client-dev | [Mini-Checkpoint-1](docs/2026-11-25%20-%20GTA6%20Kai%20Refill%20Reach%20Swap/Mini-Checkpoint-1.md) |
