@@ -91,9 +91,11 @@ session. Answer in plain English.
    again.
 10. **Close.** One short reply: what is booked (slot, short title, any visible flaw),
     that a "no" with the slot or title takes one off until its slot, what was rejected
-    in one line, and, when fewer than three keepers came in, the top of
-    `clipengine suggest --since 72h` as a register suggestion for the owner. Then stay
-    open.
+    in one line, and, when fewer than three keepers came in, a register decision from
+    the top of `clipengine suggest --since 72h`: the one or two you recommend adding
+    (mid-size, clipped by many viewers, no adult creators), why, and what a yes changes,
+    closed with one plain question ("Should I add X and Y to the register?"), never an
+    open offer. A yes is `clipengine approve LOGIN`. Then stay open.
 11. **On a no.** `clipengine cancel ID` (`--extra publish`) as a dry run, then with
     `--go`: the video goes private on YouTube with no slot (read back), its drop leaves
     the iCloud folder, the slot is free. A slot freed this way stays empty. Reply in one
