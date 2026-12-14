@@ -4,7 +4,7 @@ workstream: p2-lovable-rebuild
 group: lead-generation
 spec: p2
 state: active
-updated: 2026-12-03
+updated: 2026-12-14
 general_ref: status/p2-lead-gen-general.md
 ---
 
@@ -29,7 +29,7 @@ workstream touches the expense tool.
 
 | # | Element | State | Status | Next action | Blocker | Detail |
 |---|---|---|---|---|---|---|
-| 0 | Workspace access + mechanic probes | blocked | Two mechanics the whole plan leans on are UNVERIFIED on Lovable hosting: a route-loader `301`, and files pushed into `public/` through GitHub sync being served at root paths. A throwaway project answers both in minutes. | Dirk names the Brisken Lovable account and invites matthias.silva@; then build the throwaway project and probe | Dirk's invite | Probe: `curl -I` a legacy-style path expecting 301 + Location; push a PDF into `public/`, publish, expect 200 with the pushed byte size |
+| 0 | Workspace access + mechanic probes | not started | Access is in hand: the owner confirmed 2026-12-14 that we have Lovable access, so no invite is asked of Dirk (do not put that ask in a mail). Two mechanics the whole plan leans on are still UNVERIFIED on Lovable hosting: a route-loader `301`, and files pushed into `public/` through GitHub sync being served at root paths. A throwaway project answers both in minutes. | Build the throwaway project and probe | none | Probe: `curl -I` a legacy-style path expecting 301 + Location; push a PDF into `public/`, publish, expect 200 with the pushed byte size |
 | 1 | onepilot.brisken.com | not started | Smallest surface and the safest place to learn the editor: one page, no forms, no legacy redirects pointing at it. Live title "OnePilot, the orbit of your working day", 144,532 b. | Rebuild by prompt once 0 is green | 0 | Source `website/onepilot.html`, served at the apex of that host by a vercel.json host rewrite. Carry `og-op.png` |
 | 2 | resources.brisken.com | not started | Mostly files: 10 generated deck pages + 10 deck PDFs + the Rome one-pager, all carried verbatim into `public/` at their current root paths. Proves the file carry-over at scale. Live index 117,452 b. | Rebuild after 1 | 0, 1 | `resources-site/`. Index links 8 of the 10 pages; `smart-trading-deck.html` is linked by nothing (confirm orphan before dropping it). Regenerating a deck page needs the generator, which is developer work |
 | 3 | brisken.com + www | not started | The largest: `/` and `/treasury` both served from `treasury.html` (455,061 b), `/demo` (15,102 b) posting to `api/book-demo.js` -> Neon, the five legal PDFs at `/docs/`, and 18 legacy Wix/WordPress redirects. | Rebuild after 2 | 0, 2; which mailbox receives demo requests | See "brisken.com detail" below |
