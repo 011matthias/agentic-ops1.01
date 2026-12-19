@@ -64,10 +64,12 @@ Lovable rebuilds go live.
 
 | App | State | Persistent data |
 |---|---|---|
-| `brisken-expense-recon` | deployed, scale-to-zero | volume `recon_data` 1GB fra: SQLite ledger, receipts, cross-run memory. Criss's financial records. Owns the dedicated IPv4 `149.248.221.114` behind the `expenses.brisken.com` MX. |
+| `brisken-expense-recon` | deployed, always-on (one shared-cpu-4x 1 GB machine, created 2026-09-10, running on 2026-12-19) | volume `recon_data_v2` 1GB fra (attached): SQLite ledger, receipts, cross-run memory. Criss's financial records. The old `recon_data` volume is still there, detached. Owns the dedicated IPv4 `149.248.221.114` behind the `expenses.brisken.com` MX. |
 | `brisken-lead-desk` | deployed | volume `lead_desk_data` 1GB fra: contacts + outreach events. Lead PII. |
-| `brisken-onepilot` | suspended since June | volume `onepilot_data`; its review feedback was rescued 2026-09-09 |
-| `brisken-onepilot-proto` | suspended since July | volume `onepilot_data`; same rescue |
+| `one-assessment-demo` | suspended (autostop) | volume `one_assessment_data` 1GB fra. Dirk's and Jochen's treasury-assessment portal (Jochen holds access codes and result links). Billed to Brisken in July; not in this plan until the owner decides (open 2026-12-19). |
+
+`brisken-onepilot` and `brisken-onepilot-proto` were destroyed 2026-09-10
+(`flyctl apps list`, 2026-12-19), so step 5 rehearses on a throwaway app.
 
 Zero org or app tokens exist (`flyctl tokens list`, 2026-09-10), so the only
 Fly credential is Matthias's login.
@@ -344,10 +346,11 @@ nothing else changed that day.
    dirk.neumann@ as Admin and Matthias as Member. Verification: Dirk opens the
    dashboard and sees the org; the billing page shows the card.
 
-5. **Rehearsal on brisken-onepilot-proto.** Allocate a $2 dedicated IPv4 to
+5. **Rehearsal on a throwaway app** (brisken-onepilot-proto, the original
+   rehearsal target, was destroyed 2026-09-10). Allocate a $2 dedicated IPv4 to
    it, note the address, move it (`fly apps move` or the dashboard's Move app
    button), run `fly ips list`, and record whether its stopped Machine moved
-   without intervention. Then destroy both review apps and release the
+   without intervention. Then destroy the throwaway app and release the
    throwaway IP. Verification: the ips output before and after, pasted into
    the runbook; if the address changed, the recon move gets a staged DNS
    edit.
