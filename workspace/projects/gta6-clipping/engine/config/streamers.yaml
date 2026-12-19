@@ -83,3 +83,17 @@ streamers:
     layout: null
     priority: 3
     permission: unknown
+  - name: "Peter"
+    twitch: peter
+    youtube: null
+    language: en
+    layout: null
+    priority: 3
+    permission: unknown
+  - name: "Samwitch"
+    twitch: samwitch
+    youtube: null
+    language: en
+    layout: null
+    priority: 3
+    permission: unknown
