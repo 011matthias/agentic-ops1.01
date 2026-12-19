@@ -4,11 +4,21 @@ workstream: p2-lovable-rebuild
 group: lead-generation
 spec: p2
 state: active
-updated: 2026-12-14
+updated: 2026-12-19
 general_ref: status/p2-lead-gen-general.md
 ---
 
 # Brisken / Lovable rebuild (p2)
+
+**Priority since 2026-12-19: handover first.** Owner, after a call with Dirk:
+everything we host for Brisken goes into Brisken's hands, and these rebuilds are
+how the websites get there (1:1 first; improvements optional, decided later).
+Dirk asked in mail 2026-12-14 for the three sites off the personal Vercel account
+and for a committed date. Owner decisions 2026-12-19: target **Fri 2027-02-12**
+for all three live on Lovable; build in **Brisken's existing Lovable workspace**;
+**no interim Vercel transfer** (the Lovable cutover is the handover, Vercel stays
+the fallback until then). The date counts as committed only once the reply to
+Dirk is sent (comms-log).
 
 Dirk's greenlight 2026-09-10: **the expense reconciliation tool stays
 unchanged**; everything else we built is replicated, and improved where
