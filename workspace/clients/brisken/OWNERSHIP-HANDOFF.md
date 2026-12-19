@@ -66,7 +66,7 @@ Lovable rebuilds go live.
 |---|---|---|
 | `brisken-expense-recon` | deployed, always-on (one shared-cpu-4x 1 GB machine, created 2026-09-10, running on 2026-12-19) | volume `recon_data_v2` 1GB fra (attached): SQLite ledger, receipts, cross-run memory. Criss's financial records. The old `recon_data` volume is still there, detached. Owns the dedicated IPv4 `149.248.221.114` behind the `expenses.brisken.com` MX. |
 | `brisken-lead-desk` | deployed | volume `lead_desk_data` 1GB fra: contacts + outreach events. Lead PII. |
-| `one-assessment-demo` | suspended (autostop) | volume `one_assessment_data` 1GB fra. Dirk's and Jochen's treasury-assessment portal (Jochen holds access codes and result links). Billed to Brisken in July; not in this plan until the owner decides (open 2026-12-19). |
+| `one-assessment-demo` | suspended (autostop) | volume `one_assessment_data` 1GB fra. Dirk's and Jochen's treasury-assessment portal (Jochen holds access codes and result links). Billed to Brisken in July. In the handover (owner 2026-12-19): moves to the Brisken Fly org by `fly apps move` with the other apps, so Jochen's links keep working; not deleted. |
 
 `brisken-onepilot` and `brisken-onepilot-proto` were destroyed 2026-09-10
 (`flyctl apps list`, 2026-12-19), so step 5 rehearses on a throwaway app.
