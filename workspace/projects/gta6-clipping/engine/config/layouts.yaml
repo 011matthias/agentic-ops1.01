@@ -81,3 +81,9 @@ carmen:
   cam_crop: [8, 100, 374, 222]     # Haare bis Kinn, 1080:640
   gameplay: [400, 0, 1520, 1080]   # rechts von Cam und Chat; lange Chatzeilen reichen bis x ~1000
   calibrated: "2026-12-09, VOD 2953154978 bei 0:18:34"
+
+stormfall33:
+  facecam: [1500, 580, 420, 500]   # freigestellt unten rechts ohne Rahmen, Kopfhörer ab y 585
+  cam_crop: [1550, 588, 370, 219]  # Kopfhörer bis Schlüsselbein, 1080:640
+  gameplay: [320, 0, 1180, 1080]   # rechts vom Chat oben links (bis x ~305, y ~350), links der Cam
+  calibrated: "2026-12-20, VOD 2963336966 bei 1:20:27 und 1:20:39"
