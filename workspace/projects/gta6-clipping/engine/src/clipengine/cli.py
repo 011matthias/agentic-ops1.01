@@ -237,6 +237,17 @@ def cmd_judge(args, con) -> int:
     return 0
 
 
+def _span(text: str) -> tuple[float, float]:
+    a, _, b = text.partition("-")
+    try:
+        span = float(a), float(b)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{text!r}: want FROM-TO in seconds, e.g. 25-55.9")
+    if span[0] >= span[1]:
+        raise argparse.ArgumentTypeError(f"{text!r}: FROM must lie before TO")
+    return span
+
+
 def cmd_render(args, con, *, renderer=None, measurer=None, listener=None, planner=None) -> int:
     from . import produce
 
@@ -253,7 +264,8 @@ def cmd_render(args, con, *, renderer=None, measurer=None, listener=None, planne
             layouts=produce.load_layouts(config.ENGINE_DIR / "config" / "layouts.yaml"),
             style=args.style, renderer=renderer or produce.render_mod.render,
             measurer=measurer or produce.measure, listener=listener, planner=planner,
-            accept_band=args.accept_band, accept_edge=args.accept_edge)
+            accept_band=args.accept_band, accept_edge=args.accept_edge,
+            caption_off=args.caption_off)
     except (produce.ProduceError, produce.render_mod.RenderError,
             produce.follow.FollowError) as exc:
         raise UsageError(str(exc)) from exc
@@ -445,6 +457,10 @@ def build_parser() -> argparse.ArgumentParser:
     rn.add_argument("--accept-edge", metavar="REASON",
                     help="let samples where the main object touches the edge of the "
                          "gameplay rect through, with the reason (overlay beyond it)")
+    rn.add_argument("--caption-off", type=_span, action="append", metavar="FROM-TO",
+                    help="no captions for words in this stretch (seconds of the section "
+                         "file, as in transcript.txt): game radio or dialogue that would "
+                         "read as the streamer's own words; repeatable")
 
     pb = sub.add_parser("publish", help="schedule READY videos on YouTube for the next free "
                                         "fixed slot and drop them into the TikTok folder")
