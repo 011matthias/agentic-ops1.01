@@ -87,3 +87,9 @@ stormfall33:
   cam_crop: [1550, 588, 370, 219]  # Kopfhörer bis Schlüsselbein, 1080:640
   gameplay: [320, 0, 1180, 1080]   # rechts vom Chat oben links (bis x ~305, y ~350), links der Cam
   calibrated: "2026-12-20, VOD 2963336966 bei 1:20:27 und 1:20:39"
+
+peter:
+  facecam: [1465, 660, 455, 420]   # Rechteck unten rechts, Chat darüber ab x 1505
+  cam_crop: [1475, 700, 440, 261]  # Haare bis Kinn mit Mikro, 1080:640
+  gameplay: [0, 0, 1465, 1080]     # links von Cam und Chat; Cheer-Alert oben (x 780-1130) liegt drin
+  calibrated: "2026-12-22, VOD 2964805713 bei 3:31:37"

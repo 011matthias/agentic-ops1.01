@@ -199,6 +199,21 @@ def test_a_cut_without_words_runs_without_captions(kept, monkeypatch, capsys, he
     render.video_encoder.cache_clear()
 
 
+def test_caption_off_drops_the_words_of_that_stretch_only(kept, monkeypatch):
+    # Peter 2026-12-22: 30 s of in-game radio would have been captioned as his own words
+    monkeypatch.setattr(render.subprocess, "run", FakeFfmpeg())
+    run(["render", "1", "--no-caption-check", "--caption-off", "10-11.5"], kept,
+        measurer=lambda v: GOOD, **STILL)
+    edl = json.loads((config.data_dir() / "renders/m1-f1/edl.json").read_text("utf-8"))
+    assert [w["w"] for w in edl["words"]] == [w["w"] for w in WORDS[3:]]
+
+
+@pytest.mark.parametrize("bad", ["12", "9-3", "a-b"])
+def test_caption_off_refuses_a_broken_stretch(bad):
+    with pytest.raises(SystemExit):
+        cli.build_parser().parse_args(["render", "1", "--caption-off", bad])
+
+
 def test_only_kept_moments_with_a_layout_render(kept):
     with kept:
         kept.execute("UPDATE moments SET status = 'reject' WHERE id = 1")

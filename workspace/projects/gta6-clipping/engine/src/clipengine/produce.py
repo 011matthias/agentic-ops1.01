@@ -46,7 +46,8 @@ def layout_at(layout: dict, video_id: str | None, vod_start_s: float | None) -> 
 
 
 def compose(con: sqlite3.Connection, moment_id: int, *, layouts: dict,
-            style: str | None = None) -> dict:
+            style: str | None = None,
+            caption_off: list[tuple[float, float]] | None = None) -> dict:
     m = con.execute(
         "SELECT m.*, s.streamer, s.file, s.kind, s.video_id, s.win_start_s, s.top_clip_id, "
         "st.display_name FROM moments m JOIN sections s ON s.id = m.section_id "
@@ -62,7 +63,8 @@ def compose(con: sqlite3.Connection, moment_id: int, *, layouts: dict,
                     (m["section_id"],)).fetchone()
     a, b = m["in_s"], m["out_s"]
     words = [{"w": w["w"], "s": round(w["s"] - a, 2), "e": round(min(w["e"], b) - a, 2)}
-             for w in (json.loads(t["words"]) if t else []) if a <= w["s"] < b]
+             for w in (json.loads(t["words"]) if t else []) if a <= w["s"] < b
+             and not any(x <= w["s"] < y for x, y in caption_off or [])]
     hooks = json.loads(m["hooks"] or "[]")
     sets = sorted(render_mod.STYLE_SETS)
     vod_start = (m["win_start_s"] + a) if m["kind"] == "vod" else None
@@ -336,7 +338,7 @@ def follow_planner(data_dir: Path) -> Callable[[dict, Path], dict]:
     def plan(edl: dict, src: Path) -> dict:
         detector = follow.yolox_detector(follow.model_path(data_dir))
         return follow.plan(src, edl["in_s"], edl["out_s"], layout=edl["layout"],
-                           detector=detector)
+                           detector=detector, main_at=edl.get("main_at"))
     return plan
 
 
@@ -347,10 +349,14 @@ def produce(con: sqlite3.Connection, moment_id: int, *, data_dir: Path, layouts:
             listener: Callable[[Path], list[dict]] | None = None,
             planner: Callable[[dict, Path], dict] | None = None,
             accept_band: str | None = None, accept_edge: str | None = None,
+            caption_off: list[tuple[float, float]] | None = None,
+            main_at: list[list[float]] | None = None,
             ) -> tuple[dict, Path, CheckResult]:
     """Compose, plan the gameplay window, render and check one kept moment; a pass is
     copied to data/ready/."""
-    edl = compose(con, moment_id, layouts=layouts, style=style)
+    edl = compose(con, moment_id, layouts=layouts, style=style, caption_off=caption_off)
+    if main_at:
+        edl["main_at"] = main_at
     src = data_dir / edl["source"]["file"]
     edl["follow"] = (planner or follow_planner(data_dir))(edl, src)
     work = data_dir / "renders" / edl["id"]
