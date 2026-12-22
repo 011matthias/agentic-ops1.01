@@ -48,7 +48,8 @@ uv run --extra dev pytest -q              tests (offline, against a fake Twitch/
   edge of a gameplay rect that stops short of an overlay (KaiCenat's cam and chat) passes
   with `--accept-edge REASON` (owner 2026-11-19). `--caption-off FROM-TO` (section
   seconds, repeatable) leaves captions off game radio or dialogue that would read as the
-  streamer's own words.
+  streamer's own words. `--main-at FROM-TO=X0-X2` names the main object's place where the
+  detector follows another one (the truck that rammed the player's car).
   Failures stay in `data/renders/{id}/` with `check.json`.
 
 - **Publish (p2, owner order per video):** fixed slots 20:00, 00:00 and 02:00 German time

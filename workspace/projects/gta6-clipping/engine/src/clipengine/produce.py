@@ -338,7 +338,7 @@ def follow_planner(data_dir: Path) -> Callable[[dict, Path], dict]:
     def plan(edl: dict, src: Path) -> dict:
         detector = follow.yolox_detector(follow.model_path(data_dir))
         return follow.plan(src, edl["in_s"], edl["out_s"], layout=edl["layout"],
-                           detector=detector)
+                           detector=detector, main_at=edl.get("main_at"))
     return plan
 
 
@@ -350,10 +350,13 @@ def produce(con: sqlite3.Connection, moment_id: int, *, data_dir: Path, layouts:
             planner: Callable[[dict, Path], dict] | None = None,
             accept_band: str | None = None, accept_edge: str | None = None,
             caption_off: list[tuple[float, float]] | None = None,
+            main_at: list[list[float]] | None = None,
             ) -> tuple[dict, Path, CheckResult]:
     """Compose, plan the gameplay window, render and check one kept moment; a pass is
     copied to data/ready/."""
     edl = compose(con, moment_id, layouts=layouts, style=style, caption_off=caption_off)
+    if main_at:
+        edl["main_at"] = main_at
     src = data_dir / edl["source"]["file"]
     edl["follow"] = (planner or follow_planner(data_dir))(edl, src)
     work = data_dir / "renders" / edl["id"]

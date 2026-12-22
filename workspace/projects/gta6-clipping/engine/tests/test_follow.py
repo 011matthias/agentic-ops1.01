@@ -114,6 +114,23 @@ def test_render_plans_the_window_from_the_detector_and_feeds_the_crop(kept, monk
     render.video_encoder.cache_clear()
 
 
+def test_main_at_keeps_the_named_object_in_the_window(kept, monkeypatch):
+    # Peter 2026-12-22: the pickup was tracked, his own car at the left ran out of the window
+    monkeypatch.setattr(render.subprocess, "run", FakeFfmpeg())
+    render.video_encoder.cache_clear()
+    monkeypatch.setattr(follow, "sample_frames", fake_frames(88))  # cut 8-30 s, 4 fps
+    monkeypatch.setattr(follow, "yolox_detector", lambda model: lambda frame: [
+        {"box": [1000, 250, 1700, 560], "score": 0.9, "cls": "truck"}])
+    assert run(["render", "1", "--no-caption-check", "--main-at", "18-21=600-1000"], kept,
+               measurer=lambda v: GOOD) == 0
+    plan = json.loads((config.data_dir() / "renders/m1-f1/edl.json").read_text("utf-8"))["follow"]
+    pinned = range(40, 52)  # (18-8) * 4 up to (21-8) * 4
+    assert all(plan["x"][i] <= 600 and plan["x"][i] + 912 >= 1000 for i in pinned)
+    assert plan["boxes"][39] == plan["boxes"][52] == [1000, 250, 1700, 560]
+    assert plan["x"][0] > 600  # elsewhere the window follows the detector
+    render.video_encoder.cache_clear()
+
+
 def test_the_band_is_filled_no_blurred_fill_behind_it(kept, monkeypatch):
     fake = FakeFfmpeg()
     monkeypatch.setattr(render.subprocess, "run", fake)

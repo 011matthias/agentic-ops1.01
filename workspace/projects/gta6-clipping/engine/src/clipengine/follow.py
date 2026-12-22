@@ -321,7 +321,20 @@ def despike(boxes: list[list[int] | None]) -> list[list[int] | None]:
     return out
 
 
-def plan(src: Path, a: float, b: float, *, layout: dict, detector) -> dict:
+def pin(boxes: list, a: float, main_at: list | None, sample_fps: float = SAMPLE_FPS) -> list:
+    """`main_at` [[from, to, x0, x2], ...] (section-file seconds, source px) says where the
+    main object is; it replaces the tracked box there (Peter 2026-12-22: in the crash's slow
+    motion the pickup that hit him was tracked and his own car ran out of the window)."""
+    out = list(boxes)
+    for i in range(len(out)):
+        for t0, t1, x0, x2 in main_at or []:
+            if t0 <= a + i / sample_fps < t1:
+                out[i] = [x0, 0, x2, SRC_H]
+    return out
+
+
+def plan(src: Path, a: float, b: float, *, layout: dict, detector,
+         main_at: list | None = None) -> dict:
     """Sample, detect, track and plan the window for the cut [a, b] of `src`."""
     facecam = layout.get("facecam")
     blank = cam_region(facecam) if facecam else None
@@ -329,7 +342,8 @@ def plan(src: Path, a: float, b: float, *, layout: dict, detector) -> dict:
     if not detections:
         raise FollowError(f"no frames sampled from {src}")
     crop_w, crop_h, left, right = window(layout.get("gameplay"))
-    return {**plan_path(track(detections), crop_w=crop_w, left=left, right=right),
+    boxes = pin(track(detections), a, main_at)
+    return {**plan_path(boxes, crop_w=crop_w, left=left, right=right),
             "crop_h": crop_h, "y": (layout.get("gameplay") or [0, 0])[1]}
 
 

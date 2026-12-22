@@ -248,6 +248,11 @@ def _span(text: str) -> tuple[float, float]:
     return span
 
 
+def _main_at(text: str) -> list[float]:
+    when, _, where = text.partition("=")
+    return [*_span(when), *_span(where)]
+
+
 def cmd_render(args, con, *, renderer=None, measurer=None, listener=None, planner=None) -> int:
     from . import produce
 
@@ -265,7 +270,7 @@ def cmd_render(args, con, *, renderer=None, measurer=None, listener=None, planne
             style=args.style, renderer=renderer or produce.render_mod.render,
             measurer=measurer or produce.measure, listener=listener, planner=planner,
             accept_band=args.accept_band, accept_edge=args.accept_edge,
-            caption_off=args.caption_off)
+            caption_off=args.caption_off, main_at=args.main_at)
     except (produce.ProduceError, produce.render_mod.RenderError,
             produce.follow.FollowError) as exc:
         raise UsageError(str(exc)) from exc
@@ -461,6 +466,9 @@ def build_parser() -> argparse.ArgumentParser:
                     help="no captions for words in this stretch (seconds of the section "
                          "file, as in transcript.txt): game radio or dialogue that would "
                          "read as the streamer's own words; repeatable")
+    rn.add_argument("--main-at", type=_main_at, action="append", metavar="FROM-TO=X0-X2",
+                    help="where the main object is in this stretch (section seconds, "
+                         "source px), when the detector follows another one; repeatable")
 
     pb = sub.add_parser("publish", help="schedule READY videos on YouTube for the next free "
                                         "fixed slot and drop them into the TikTok folder")
