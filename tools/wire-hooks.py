@@ -361,6 +361,17 @@ CANONICAL_HOOKS = {
                     "command": _cmd(".claude/hooks/pattern-rules-gate.py"),
                     "timeout": 10000,
                 },
+                {
+                    # Send private files changed this turn (hours, client
+                    # context) to the private companion repo, so the next
+                    # device starts from them. Silent without that clone or
+                    # without a change; exit 0 always. The pull half runs at
+                    # SessionStart from the tracked settings.json, because a
+                    # fresh cloud checkout has no settings.local.json yet.
+                    "type": "command",
+                    "command": _script_cmd("tools/private_sync.py", "sync --hook --if-changed"),
+                    "timeout": 120,
+                },
             ],
         }
     ],

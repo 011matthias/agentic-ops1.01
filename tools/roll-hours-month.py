@@ -41,6 +41,9 @@ from pathlib import Path
 from openpyxl import load_workbook
 from openpyxl.worksheet.datavalidation import DataValidation
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import private_sync  # noqa: E402
+
 FOLDER = Path("workspace/hours-tracker")
 _DATED = re.compile(r"hours-tracker-(\d{4})-(\d{2})")
 
@@ -183,6 +186,11 @@ def main() -> int:
         return 1
     name = (a.name or calendar.month_name[month]).lower()
 
+    if not a.dry_run:
+        stop = private_sync.before_write(folder)  # another device may have rolled already
+        if stop:
+            print(stop, file=sys.stderr)
+            return 1
     src = Path(a.src) if a.src else latest_book(folder)
     if not src or not src.exists():
         print("no source workbook found", file=sys.stderr)
@@ -201,10 +209,15 @@ def main() -> int:
         return roll(src, dest, year, month, True)
     shutil.copy2(src, dest)
     try:
-        return roll(dest, dest, year, month, False)
+        rc = roll(dest, dest, year, month, False)
     except Exception:
         dest.unlink(missing_ok=True)
         raise
+    warn = private_sync.after_write(dest)
+    if warn:
+        print(warn, file=sys.stderr)
+        return 1
+    return rc
 
 
 if __name__ == "__main__":

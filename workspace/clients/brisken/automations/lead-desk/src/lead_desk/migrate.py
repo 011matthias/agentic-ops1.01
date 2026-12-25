@@ -24,14 +24,10 @@ from .identity import contact_id_for, natural_key
 from .web.service import now_iso
 from .web.store import ContactStore
 
-DEFAULT_XLSX = (
-    "C:/Users/neuma_p1qrsic/Repo/agentic-ops1/workspace/clients/brisken/context/"
-    "lead-generation/Rome-Event/event-admin/rome2026-post-event-master-contacts.xlsx"
-)
-DEFAULT_EXTRAS = (
-    "C:/Users/neuma_p1qrsic/Repo/agentic-ops1/workspace/clients/brisken/context/"
-    "lead-generation/Rome-Event"
-)
+# The primary clone, under whichever user this machine has.
+_CONTEXT = Path.home() / "Repo" / "agentic-ops1" / "workspace" / "clients" / "brisken" / "context"
+DEFAULT_EXTRAS = str(_CONTEXT / "lead-generation" / "Rome-Event")
+DEFAULT_XLSX = str(Path(DEFAULT_EXTRAS) / "event-admin" / "rome2026-post-event-master-contacts.xlsx")
 
 _DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
 

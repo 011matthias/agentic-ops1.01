@@ -108,6 +108,9 @@ turns the patterns there into new hooks and rules.
   `uv run tools/preflight-hooks.py --full`; it reproduces the CI hook job.
 - Two Claude sessions at once need two `git worktree`s. A shared checkout shares
   HEAD, index and stash, and the sessions collide.
+- Private files (hours, client `context/`) travel between devices through the
+  private companion repo: `uv run tools/private_sync.py plan` shows what would
+  move, `sync` moves it. Passwords and keys stay in the vault.
 - Further reading: [`CLAUDE.md`](CLAUDE.md) (the agent's operating manual),
   [`tools/INDEX.md`](tools/INDEX.md) (every tool, one line each),
   [`docs/INDEX.md`](docs/INDEX.md) (checkpoint index).
