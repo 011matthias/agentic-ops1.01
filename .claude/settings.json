@@ -56,6 +56,11 @@
             "type": "command",
             "command": "uv run python tools/wire-hooks.py --ensure",
             "timeout": 10000
+          },
+          {
+            "type": "command",
+            "command": "uv run tools/private_sync.py sync --hook",
+            "timeout": 120
           }
         ]
       }

@@ -59,6 +59,9 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import private_sync  # noqa: E402
+
 # Monthly workbooks live in this folder, one dated file per month
 # (hours-tracker-YYYY-MM-<name>.xlsx). The tool auto-resolves the latest month,
 # so a new month's rollover needs no code change.
@@ -463,8 +466,15 @@ def main() -> int:
                          "use it to back-fill a prior month after a rollover")
     args = ap.parse_args()
 
+    global XLSX
+    if args.add and not args.dry_run:
+        # another device may have logged hours: pull before editing, stop on a double edit
+        stop = private_sync.before_write(Path(args.file) if args.file else FOLDER)
+        if stop:
+            print(stop, file=sys.stderr)
+            return 1
+        XLSX = current_xlsx()
     if args.file:
-        global XLSX
         XLSX = Path(args.file)
 
     if XLSX is None or not XLSX.exists():
@@ -507,6 +517,10 @@ def main() -> int:
     # CSV mirrors are opt-in via --export-csv; --add no longer regenerates them
     # (owner 2026-07-08: the mirrors are unwanted, deleting them must stick).
     print("verified.")
+    warn = private_sync.after_write(XLSX)
+    if warn:
+        print(warn, file=sys.stderr)
+        return 1
     return 0
 
 
