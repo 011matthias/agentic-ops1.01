@@ -3,11 +3,17 @@ project: gta6-clipping
 workstream: p1-clip-pipeline
 group: 
 spec: p1
-state: active
-updated: 2026-12-29
+state: paused
+updated: 2026-12-30
 ---
 
 # gta6-clipping / p1-clip-pipeline
+
+**On halt since 2026-12-30 (owner: "abort all gta runs in future, put it on
+halt").** Windows task `GTA6DailyRun` disabled, the open 12-28 and 12-29 run
+sessions stopped, halt notice at the top of [DAILY-RUN.md](../DAILY-RUN.md).
+Nothing was booked ahead: the last bookings (m196, m198, m200, made 22.12.) have
+all passed their slots. Restart only on a new owner order.
 
 Turn other creators' GTA6 streams and videos into clips on TikTok, YouTube
 Shorts and Instagram Reels, earning through the platforms' view payouts.
