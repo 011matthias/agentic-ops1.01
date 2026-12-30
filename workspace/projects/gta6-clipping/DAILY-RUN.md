@@ -1,5 +1,11 @@
 # GTA6 daily run
 
+**HALTED (owner 2026-12-30: "abort all gta runs in future, put it on halt").** A
+session started from this file does nothing: no fetch, render, publish, tidy or
+cancel. Reply in one line that the GTA6 run is on halt, then exit. The Windows task
+`GTA6DailyRun` is disabled. Only a new owner order lifts the halt; that order removes
+this paragraph and re-enables the task in the same change.
+
 One Claude Code session a day fills the next three fixed slots (owner 2026-12-03:
 "daily run"). The Windows task `GTA6DailyRun` starts it at 13:00 through the
 machine-local launcher `~/.local/bin/gta6-daily.ps1`, which reads this file from
