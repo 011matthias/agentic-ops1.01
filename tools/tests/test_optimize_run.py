@@ -365,7 +365,8 @@ def test_round_refuses_wall_clock_exhausted(tmp_path):
     engine(repo, "start", "t1")
     st = state(repo)
     edit_numbers(repo, ("1", "1"))
-    late = "2027-01-01T12:00:00"
+    # Relative to now: a fixed date went stale at the 2027 new year.
+    late = (_dt.datetime.now() + _dt.timedelta(days=1)).isoformat(timespec="seconds")
     proc = engine(repo, "round", "--desc", "too late",
                   env={"OPTIMIZE_NOW": late}, expect=1)
     assert "WALL-CLOCK EXHAUSTED" in proc.stderr
