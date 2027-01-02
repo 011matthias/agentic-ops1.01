@@ -4,7 +4,7 @@ workstream: p2-lovable-rebuild
 group: lead-generation
 spec: p2
 state: active
-updated: 2026-12-19
+updated: 2027-01-02
 general_ref: status/p2-lead-gen-general.md
 ---
 
@@ -31,6 +31,21 @@ together, Lead Desk last. Each item gets a **1:1 replication pass** that is
 checkable against the live page, then a separate **improvement pass**, so a
 difference from live is never ambiguous between a fix and a loss.
 
+**2027-01-02: Dirk reconfirmed migration first, improvements later.** The design
+exploration that day (MotionSites styles, a minimal direction because Dirk wants
+minimalistic) is parked for the improvement pass; the shortlist boards are in
+the gitignored `context/design/` (FinFlow or NeuralKinetics for brisken.com,
+Fogdoor-style for onepilot under the approved gravity-well hero, Tidewell for
+resources). No new look enters a 1:1 pass, and any new look needs Dirk's yes.
+
+**Build method proposed 2027-01-02 (owner to confirm): port, not prompt.** Each
+site is created as a blank project in Lovable and connected to GitHub; Claude
+Code ports the LIVE page into that project's repo (copy, styles, scripts and
+assets carried as they are, pages as editable components); Lovable's two-way
+sync brings it into the editor; the owner presses Publish (no Lovable MCP is
+connected here, so `deploy_project` is not available). A page rebuilt from a
+prompt is Lovable's retelling of it, which a 1:1 parity check cannot pass.
+
 Ownership, identity model and the Fly-org move for the expense engine are a
 separate track: `../OWNERSHIP-HANDOFF.md` sections 4 to 12. Nothing in this
 workstream touches the expense tool.
@@ -39,10 +54,10 @@ workstream touches the expense tool.
 
 | # | Element | State | Status | Next action | Blocker | Detail |
 |---|---|---|---|---|---|---|
-| 0 | Workspace access + mechanic probes | not started | Access is in hand: the owner confirmed 2026-12-14 that we have Lovable access, so no invite is asked of Dirk (do not put that ask in a mail). Two mechanics the whole plan leans on are still UNVERIFIED on Lovable hosting: a route-loader `301`, and files pushed into `public/` through GitHub sync being served at root paths. A throwaway project answers both in minutes. | Build the throwaway project and probe | none | Probe: `curl -I` a legacy-style path expecting 301 + Location; push a PDF into `public/`, publish, expect 200 with the pushed byte size |
+| 0 | Workspace access + mechanic probes | not started | Access is in hand: the owner confirmed 2026-12-14 that we have Lovable access, so no invite is asked of Dirk (do not put that ask in a mail). Mechanics the plan leans on, all UNVERIFIED on Lovable hosting: a route-loader `301`; files pushed into `public/` through GitHub sync served at root paths; a push to the connected repo reaching the editor on a TanStack Start project (proven only on the Vite recon SPA); a ported component taking an inline text edit; the project keeping its code after GitHub is disconnected (the build-time repo sits on `011matthias`). A throwaway project answers all five. | Build the throwaway project and probe | none | Probe: `curl -I` a legacy-style path expecting 301 + Location; push a PDF into `public/`, publish, expect 200 with the pushed byte size; push a text change and see it in the editor; inline-edit it; disconnect GitHub and confirm the code stays |
 | 1 | onepilot.brisken.com | not started | Smallest surface and the safest place to learn the editor: one page, no forms, no legacy redirects pointing at it. Live title "OnePilot, the orbit of your working day", 144,532 b. | Rebuild by prompt once 0 is green | 0 | Source `website/onepilot.html`, served at the apex of that host by a vercel.json host rewrite. Carry `og-op.png` |
 | 2 | resources.brisken.com | not started | Mostly files: 10 generated deck pages + 10 deck PDFs + the Rome one-pager, all carried verbatim into `public/` at their current root paths. Proves the file carry-over at scale. Live index 117,452 b. | Rebuild after 1 | 0, 1 | `resources-site/`. Index links 8 of the 10 pages; `smart-trading-deck.html` is linked by nothing (confirm orphan before dropping it). Regenerating a deck page needs the generator, which is developer work |
-| 3 | brisken.com + www | not started | The largest: `/` and `/treasury` both served from `treasury.html` (455,061 b), `/demo` (15,102 b) posting to `api/book-demo.js` -> Neon, the five legal PDFs at `/docs/`, and 18 legacy Wix/WordPress redirects. | Rebuild after 2 | 0, 2; which mailbox receives demo requests | See "brisken.com detail" below |
+| 3 | brisken.com + www | not started | The largest: `/` and `/treasury` both served from `treasury.html` (455,061 b), `/demo` (15,102 b) posting to `api/book-demo.js` -> Neon, the five legal PDFs at `/docs/`, and 23 redirects (20 permanent, 3 temporary). | Rebuild after 2 | 0, 2; which mailbox receives demo requests | See "brisken.com detail" below |
 | 4 | rome2026.brisken.com | not started | Retirement, not a rebuild (decided 2026-09-09). GoDaddy subdomain forward, 301 to brisken.com, then delete Vercel project `brisken-rome-hub`. Recommended as Dirk's first hands-on GoDaddy edit, because it also proves he holds that login (UNVERIFIED whose account owns it). | Hand Dirk the GoDaddy steps whenever he is at that screen | none (independent of 0 to 3) | `rome-hub/README.md`; canonical `index.html` was never deployed, live serves the 2026-07-13 copy |
 | 5 | Lead Desk | not started | Lovable Cloud rebuild scoped to what Brisken uses: contacts, mailbox truth-scan history, review queue, unmatched queue, user admin. Campaign sender stays dormant until Dirk arms it. **Access-checked 2026-09-10: nothing new needs granting.** The Entra app credential we already hold works from Cloud, the Application Access Policy already covers both mailboxes, the data is on our Fly volume. | Scope after 3 ships | 0, 3; Cloud enabled on the workspace | ~11,400 lines of Python, 19 SQLite tables. Sign-in becomes Lovable Cloud's own email login, so no Graph dependency for login. IT is needed only later, and for the same things the Fly route needs: `tools@` as sender, matthias.silva@ converted to shared, Graph secret reissued |
 | 6 | Close-out | not started | Seven-day soak per cutover, then delete the Vercel projects and Neon (after a CSV export of the leads table), and write the editor runbook lines. | After each cutover soaks | 1 to 5 | `brisken-onepilot-proto` is NOT destroyed here: the expense-engine track needs it as the `fly apps move` rehearsal |
@@ -64,9 +79,12 @@ Everything below has to keep resolving, byte-identical where marked.
   `brisken-market-data-hub-terms.pdf` 215,208 b;
   `brisken-accenture-case-study.pdf` 2,297,668 b (largest asset in the estate,
   inside Lovable's 10 MB per-file limit).
-- **18 redirects**, all `permanent: true`. Five point at those PDFs from
-  Wix/WordPress-era paths (`/_files/ugd/...`, `/assets/pdfs/...`,
-  `/wp-content/uploads/2019/10/...`); thirteen are legacy page paths
+- **23 redirects** in `website/vercel.json` (counted 2027-01-02): 20
+  `permanent: true` and 3 temporary (`/privacy`, `/privacy-policy`,
+  `/privacy-statement`, all to the privacy PDF; they stay temporary). Seven
+  permanent ones point at the PDFs: five from Wix/WordPress-era paths
+  (`/_files/ugd/...`, `/assets/pdfs/...`, `/wp-content/uploads/2019/10/...`)
+  and the two retired 2018/2021 statement paths. Thirteen are legacy page paths
   (`/sap-consulting`, `/one-pilot-apps` and its six app sub-paths,
   `/rapsody`, `/digital-workforce`, `/ai-powered-automation`,
   `/contact-page`). Nobody holds Search Console, so the traffic through them
