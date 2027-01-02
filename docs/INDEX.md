@@ -11,6 +11,7 @@ _Auto-updated by /comd_checkpoint. Most recent first within each section._
 ## brisken
 | Date | Topic | Type | Link |
 |------|-------|------|------|
+| 2027-01-02 | Brisken Lovable Migration Prompts | client-dev | [→](docs/2027-01-02%20-%20Brisken%20Lovable%20Migration%20Prompts/Checkpoint.md) |
 | 2026-12-21 | Brisken Marketing Open Items | client-dev | [→](docs/2026-12-21%20-%20Brisken%20Marketing%20Open%20Items/Checkpoint.md) |
 | 2026-12-03 | Brisken Privacy Statement Live | client-dev | [→](docs/2026-12-03%20-%20Brisken%20Privacy%20Statement%20Live/Checkpoint.md) |
 | 2026-12-03 | Brisken Open Hours Invoice 01-01112 | client-dev | [→](docs/2026-12-03%20-%20Brisken%20Open%20Hours%20Invoice%2001-01112/Checkpoint.md) |
